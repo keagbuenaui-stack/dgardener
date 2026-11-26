@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Details | D’Gardener</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/plant-details.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">D<i>’</i>GARDENER</a>
+        <a href="index.html">Back to Plants</a>
+    </nav>
+
+    <main class="product-detail-container">
+
+        <p class="product-breadcrumb">
+            <a href="index.html">Home</a> / <span id="breadcrumbName">Loading...</span>
+        </p>
+
+        <p id="loadingMessage">Loading plant details...</p>
+
+        <div id="plantContent" hidden>
+
+            <section class="product-layout">
+
+                <div class="product-gallery">
+                    <div class="main-image-container" id="mainImageContainer">
+                        <img id="mainPlantImage" src="" alt="">
+                    </div>
+
+                    <div class="thumbnail-gallery" id="thumbnailGallery"></div>
+                </div>
+
+                <div class="product-information">
+
+                    <p class="product-category" id="plantCategory"></p>
+
+                    <h1 id="plantName"></h1>
+
+                    <h2 class="product-price" id="plantPrice"></h2>
+
+                    <div class="product-stock-box">
+                        <span class="detail-stock" id="stockStatus"></span>
+                        <p id="stockMessage"></p>
+                    </div>
+
+                    <div class="contact-panel">
+                        <h3>Interested in this plant?</h3>
+
+                        <p>
+                            Contact the garden owner for inquiries and availability.
+                        </p>
+
+                        <div id="contactButtons"></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="product-description">
+                <h2>About This Plant</h2>
+                <p id="plantDescription"></p>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 D’Gardener. All rights reserved.</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/plant-details.js"></script>
+</body>
+</html>

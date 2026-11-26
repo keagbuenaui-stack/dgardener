@@ -1,0 +1,173 @@
+
+/* add-plant.css – matches edit-plant.css design */
+
+/* Wide landscape page */
+.admin-container {
+  max-width: 1000px;
+}
+
+.admin-container > p {
+  margin-bottom: 0;
+}
+
+/* Form box */
+.plant-form {
+  margin-top: 2rem;
+  padding: 2.25rem;
+  background: var(--pane);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.6);
+}
+
+/* Two columns */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.form-col,
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-photos {
+  padding-left: 3rem;
+  border-left: 1px solid var(--line);
+}
+
+/* Fields */
+.plant-form label,
+.plant-form h3 {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  font: 400 0.92rem var(--sans);
+}
+
+.plant-form h3 {
+  margin-bottom: 1rem;
+}
+
+.plant-form input,
+.plant-form textarea {
+  margin-bottom: 1.4rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.2s;
+}
+
+.plant-form input::placeholder,
+.plant-form textarea::placeholder {
+  color: #566459;
+}
+
+.plant-form input:focus,
+.plant-form textarea:focus {
+  border-color: var(--moss);
+  outline: none;
+}
+
+.plant-form textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* File pickers */
+.plant-form input[type="file"] {
+  padding: 0.55rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.plant-form input[type="file"]::file-selector-button {
+  margin-right: 1rem;
+  padding: 0.35rem 0.85rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.plant-form input[type="file"]::file-selector-button:hover {
+  border-color: var(--moss);
+  color: var(--moss);
+}
+
+/* Form note */
+.form-note {
+  margin: -0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* Save button */
+.plant-form .add-plant-btn {
+  margin-top: 2rem;
+  padding: 0.8rem 2rem;
+}
+
+/* Responsive design */
+@media (max-width: 800px) {
+  .plant-form {
+    padding: 1.5rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .form-photos {
+    padding: 1.5rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 480px) {
+  .field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* Select dropdown - matches plant form inputs */
+.plant-form select {
+  width: 100%;
+  margin-bottom: 1.4rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.plant-form select:focus {
+  border-color: var(--moss);
+  outline: none;
+}
+
+.plant-form select option {
+  background: var(--pane);
+  color: var(--text);
+}

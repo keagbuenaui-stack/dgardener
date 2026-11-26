@@ -1,0 +1,170 @@
+/* dashboard.css – admin dashboard only. Needs base.css loaded first. */
+
+/* ---------- Admin navbar ---------- */
+.admin-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+.admin-navbar h2 {
+  margin: 0;
+  font: 500 1.2rem var(--serif);
+  letter-spacing: 0.14em;
+}
+.admin-navbar h2 i { font-style: normal; color: var(--brass); }
+.admin-navbar form { margin: 0; }
+
+.admin-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem var(--gutter) 5rem;
+}
+.admin-container h1 { margin: 0; font: 300 clamp(2rem, 4vw, 2.8rem) / 1.1 var(--serif); }
+.admin-container > p { margin: 0.4rem 0 2.5rem; color: var(--muted); }
+
+/* ---------- Shared small buttons ---------- */
+.logout-btn,
+.table-stock-form button,
+.edit-btn,
+.delete-btn {
+  padding: 0.4rem 0.9rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--text);
+  font: 400 0.88rem var(--sans);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.logout-btn:hover,
+.table-stock-form button:hover,
+.edit-btn:hover { border-color: var(--moss); color: var(--moss); }
+.delete-btn { color: var(--rust); }
+.delete-btn:hover { border-color: var(--rust); }
+
+/* ---------- Stats ---------- */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  margin-bottom: 3.5rem;
+}
+.stat-card {
+  padding: 1.25rem 1.4rem;
+  background: var(--pane);
+  border: 1px solid var(--line);
+}
+.stat-card h3 { margin: 0 0 0.5rem; font: 400 0.92rem var(--sans); color: var(--muted); }
+.stat-card h2 { margin: 0; font: 300 2.4rem / 1 var(--serif); }
+.stat-card:nth-child(3) h2 { color: var(--brass); }  /* low stock */
+.stat-card:nth-child(4) h2 { color: var(--rust); }   /* out of stock */
+
+/* ---------- Inventory ---------- */
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.section-heading h2 { margin: 0; font: 300 1.9rem / 1.1 var(--serif); }
+.add-plant-btn {
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--brass);
+  border-radius: 2px;
+  color: var(--brass);
+  font-weight: 500;
+  transition: background 0.25s, color 0.25s;
+}
+.add-plant-btn:hover { background: var(--brass); color: var(--bg); }
+
+.inventory-filters { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+.inventory-filters input,
+.inventory-filters select {
+  min-width: 0;
+  padding: 0.65rem 0.9rem;
+  background: var(--pane);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+  transition: border-color 0.2s;
+}
+.inventory-filters input { flex: 1 1 240px; }
+.inventory-filters select { flex: 0 1 180px; }
+.inventory-filters input::placeholder { color: var(--muted); }
+.inventory-filters input:focus,
+.inventory-filters select:focus { border-color: var(--moss); outline: none; }
+
+.no-results { color: var(--muted); }
+
+/* table */
+.inventory-table-wrapper { overflow-x: auto; border: 1px solid var(--line); background: var(--pane); }
+.inventory-table { width: 100%; min-width: 780px; border-collapse: collapse; }
+.inventory-table th {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font: 400 0.88rem var(--sans);
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+.inventory-table td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+.inventory-table tbody tr:last-child td { border-bottom: 0; }
+.inventory-table tbody tr:hover { background: var(--pane-2); }
+
+.inventory-plant { display: flex; align-items: center; gap: 0.85rem; }
+.inventory-plant strong { font: 500 1.05rem var(--serif); }
+.inventory-plant img,
+.inventory-no-image {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+}
+.inventory-plant img { object-fit: cover; }
+.inventory-no-image {
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.62rem;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.table-stock-form { display: flex; align-items: center; gap: 0.4rem; margin: 0; }
+.table-stock-form input[type="number"] {
+  width: 4.5rem;
+  padding: 0.4rem 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+}
+.table-stock-form input[type="number"]:focus { border-color: var(--moss); outline: none; }
+
+.stock-badge {
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.stock-badge.available { color: var(--moss); }
+.stock-badge.low { color: var(--brass); }
+.stock-badge.out { color: var(--rust); }
+
+.table-actions { display: flex; align-items: center; gap: 0.5rem; }
+.table-actions form { margin: 0; }
+.edit-btn { display: inline-block; }

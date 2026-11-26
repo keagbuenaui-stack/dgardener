@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= plant.name %> | D’Gardener</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/plant-details.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">D<i>’</i>GARDENER</a>
+        <a href="/">Back to Plants</a>
+    </nav>
+
+    <main class="product-detail-container">
+
+        <p class="product-breadcrumb">
+            <a href="/">Home</a> / <%= plant.name %>
+        </p>
+
+        <section class="product-layout">
+
+            <div class="product-gallery">
+
+                <div class="main-image-container">
+
+                    <% if (plant.image_url) { %>
+                        <img
+                            id="mainPlantImage"
+                            src="<%= plant.image_url %>"
+                            alt="<%= plant.name %>"
+                        >
+                    <% } else { %>
+                        <div class="product-image-placeholder">
+                            🌱
+                            <p>No plant photo available</p>
+                        </div>
+                    <% } %>
+
+                </div>
+
+                <% if (plant.image_url || (plant.gallery_urls && plant.gallery_urls.length > 0)) { %>
+
+                    <div class="thumbnail-gallery">
+
+                        <% if (plant.image_url) { %>
+                            <button
+                                type="button"
+                                class="thumbnail active"
+                                data-image="<%= plant.image_url %>"
+                                onclick="changeImage(this.dataset.image, this)"
+                            >
+                                <img src="<%= plant.image_url %>" alt="Main plant photo">
+                            </button>
+                        <% } %>
+
+                        <% (plant.gallery_urls || []).forEach((photo, index) => { %>
+
+                            <button
+                                type="button"
+                                class="thumbnail"
+                                data-image="<%= photo %>"
+                                onclick="changeImage(this.dataset.image, this)"
+                            >
+                                <img
+                                    src="<%= photo %>"
+                                    alt="Plant angle <%= index + 1 %>"
+                                >
+                            </button>
+
+                        <% }) %>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+
+            <div class="product-information">
+
+                <p class="product-category">
+                    <%= plant.category || 'Garden Plant' %>
+                </p>
+
+                <h1><%= plant.name %></h1>
+
+                <h2 class="product-price">
+                    ₱<%= Number(plant.price).toFixed(2) %>
+                </h2>
+
+                <div class="product-stock-box">
+
+                    <% if (plant.stock > 0) { %>
+
+                        <span class="detail-stock available">
+                            <span class="status-dot"></span>
+                            Available
+                        </span>
+
+                        <p><strong><%= plant.stock %></strong> plants currently in stock</p>
+
+                    <% } else { %>
+
+                        <span class="detail-stock unavailable">
+                            Out of Stock
+                        </span>
+
+                        <p>This plant is currently unavailable.</p>
+
+                    <% } %>
+
+                </div>
+
+                <div class="contact-panel">
+
+                    <h3>Interested in this plant?</h3>
+
+                    <p>
+                        Contact the garden owner for inquiries and availability.
+                    </p>
+
+                    <% if (ownerPhone) { %>
+                        <a
+                            href="tel:<%= ownerPhone %>"
+                            class="contact-button"
+                        >
+                            ☎ Call Owner
+                        </a>
+                    <% } %>
+
+                    <% if (hasMessenger) { %>
+                        <a
+                            href="<%= messengerUrl %>"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="messenger-button"
+                        >
+                            Message on Facebook
+                        </a>
+                    <% } %>
+
+                    <% if (!ownerPhone && !hasMessenger) { %>
+                        <p>Contact information is currently unavailable.</p>
+                    <% } %>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="product-description">
+
+            <h2>About This Plant</h2>
+
+            <p><%= plant.description || 'No description available yet.' %></p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© <%= new Date().getFullYear() %> D’Gardener. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function changeImage(imageUrl, button) {
+
+            const mainImage = document.getElementById('mainPlantImage');
+
+            if (!mainImage) return;
+
+            mainImage.src = imageUrl;
+
+            document.querySelectorAll('.thumbnail').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            button.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

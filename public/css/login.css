@@ -1,0 +1,76 @@
+/* login.css – admin login only. Needs base.css loaded first. */
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+/* the login box */
+.admin-login {
+  width: min(100%, 400px);
+  padding: 2.5rem 2rem;
+  background: var(--pane);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+}
+
+.admin-login h1 {
+  margin: 0;
+  text-align: center;
+  font: 500 1.5rem var(--serif);
+  letter-spacing: 0.14em;
+}
+.admin-login h1 i { font-style: normal; color: var(--brass); }
+
+.admin-login > p {
+  margin: 0.25rem 0 2rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.admin-login .error-message {
+  margin: 0 0 1.5rem;
+  padding: 0.7rem 1rem;
+  border-left: 2px solid var(--rust);
+  text-align: left;
+  background: var(--bg);
+  color: var(--rust);
+  font-size: 0.95rem;
+}
+
+.admin-login form { display: flex; flex-direction: column; }
+
+.admin-login label {
+  margin-bottom: 0.4rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.admin-login input {
+  margin-bottom: 1.25rem;
+  padding: 0.8rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.2s;
+}
+.admin-login input::placeholder { color: #566459; }
+.admin-login input:focus { border-color: var(--moss); outline: none; }
+
+.admin-login button {
+  margin-top: 0.5rem;
+  padding: 0.85rem;
+  background: var(--brass);
+  border: 1px solid var(--brass);
+  border-radius: 2px;
+  color: var(--bg);
+  font: 500 1rem var(--sans);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.admin-login button:hover { background: transparent; color: var(--brass); }

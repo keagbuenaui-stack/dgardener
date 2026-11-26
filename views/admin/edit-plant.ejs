@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Plant | D’Gardener</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/edit-plant.css">
+</head>
+<body>
+
+    <nav class="admin-navbar">
+        <h2>D<i>’</i>GARDENER</h2>
+        <a href="/admin/dashboard">Back to Dashboard</a>
+    </nav>
+
+    <main class="admin-container">
+        <h1>Edit Plant</h1>
+        <p>Update your plant information and photos.</p>
+
+        <form
+            action="/admin/plants/edit/<%= plant.id %>"
+            method="POST"
+            enctype="multipart/form-data"
+            class="plant-form"
+        >
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+            <div class="form-grid">
+
+                <!-- Left column: plant details -->
+                <div class="form-col">
+
+                    <label for="name">Plant Name</label>
+                    <input type="text" id="name" name="name" value="<%= plant.name %>" required>
+
+                    <label for="category">Category</label>
+                    <select id="category" name="category" required>
+                        <option value="" disabled <%= !plant.category ? 'selected' : '' %>>
+                            Select a category
+                        </option>
+
+                        <option value="Indoor plants" <%= plant.category === 'Indoor plants' ? 'selected' : '' %>>
+                            Indoor plants
+                        </option>
+
+                        <option value="Outdoor plants" <%= plant.category === 'Outdoor plants' ? 'selected' : '' %>>
+                            Outdoor plants
+                        </option>
+
+                        <option value="Fruit bearing plants" <%= plant.category === 'Fruit bearing plants' ? 'selected' : '' %>>
+                            Fruit bearing plants
+                        </option>
+
+                        <option value="Ornamental plants" <%= plant.category === 'Ornamental plants' ? 'selected' : '' %>>
+                            Ornamental plants
+                        </option>
+
+                        <option value="Flowering plants" <%= plant.category === 'Flowering plants' ? 'selected' : '' %>>
+                            Flowering plants
+                        </option>
+                    </select>
+                    <br>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="price">Price (₱)</label>
+                            <input type="number" id="price" name="price" min="0" step="0.01"
+                                   value="<%= plant.price %>" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="stock">Available Stock</label>
+                            <input type="number" id="stock" name="stock" min="0" step="1"
+                                   value="<%= plant.stock %>" required>
+                        </div>
+                    </div>
+
+                    <label for="description">Plant Description</label>
+                    <textarea id="description" name="description" rows="6"><%= plant.description || '' %></textarea>
+
+                </div>
+
+                <!-- Right column: photos -->
+                <div class="form-col form-photos">
+
+                    <h3>Current Main Photo</h3>
+                    <% if (plant.image_url) { %>
+                        <img class="current-photo" src="<%= plant.image_url %>" alt="Current plant photo">
+                    <% } %>
+
+                    <label for="mainImage">Replace Main Photo</label>
+                    <input type="file" id="mainImage" name="mainImage"
+                           accept="image/jpeg,image/png,image/webp">
+
+                    <h3>Current Additional Photos</h3>
+                    <div class="thumbnail-gallery">
+                        <% (plant.gallery_urls || []).forEach(photo => { %>
+                            <img src="<%= photo %>" alt="Additional plant photo">
+                        <% }) %>
+                    </div>
+
+                    <label for="galleryImages">Replace Additional Photos (Optional)</label>
+                    <input type="file" id="galleryImages" name="galleryImages" multiple
+                           accept="image/jpeg,image/png,image/webp">
+
+                    <p class="form-note">Uploading new additional photos replaces the current gallery. Maximum 3 photos.</p>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="add-plant-btn">
+                Save Changes
+            </button>
+        </form>
+    </main>
+
+</body>
+</html>

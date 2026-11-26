@@ -1,0 +1,158 @@
+/* plant-details.css – single plant page only. Needs base.css loaded first. */
+
+body {
+  background-image: radial-gradient(55% 45% at 80% 0%, rgba(143, 174, 122, 0.14), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+.product-detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem var(--gutter) 5rem;
+}
+
+/* breadcrumb */
+.product-breadcrumb { margin: 0 0 2rem; font-size: 0.92rem; color: var(--muted); }
+.product-breadcrumb a { transition: color 0.2s; }
+.product-breadcrumb a:hover { color: var(--brass); }
+
+/* layout */
+.product-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+/* ---------- Gallery ---------- */
+.main-image-container {
+  position: relative;
+  aspect-ratio: 4 / 4.6;
+  overflow: hidden;
+  background: radial-gradient(70% 60% at 50% 38%, #1f3a2a, var(--pane-2) 75%);
+  border: 1px solid var(--line);
+}
+/* glasshouse frame */
+.main-image-container::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(143, 174, 122, 0.18);
+  pointer-events: none;
+}
+.main-image-container img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.product-image-placeholder {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 4rem;
+}
+.product-image-placeholder p { margin: 0.5rem 0 0; font: 400 0.95rem var(--sans); color: var(--muted); }
+
+.thumbnail-gallery {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+.thumbnail {
+  flex: 0 0 auto;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  background: var(--pane);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thumbnail:hover { opacity: 1; }
+.thumbnail.active { opacity: 1; border-color: var(--brass); }
+
+/* ---------- Information ---------- */
+.product-category { margin: 0 0 0.75rem; color: var(--brass); font-size: 1rem; }
+.product-information h1 {
+  margin: 0;
+  font: 300 clamp(2.4rem, 5vw, 3.8rem) / 1.05 var(--serif);
+  letter-spacing: -0.015em;
+}
+.product-price { margin: 1rem 0 1.75rem; font: 500 1.9rem var(--serif); color: var(--brass); }
+
+.product-stock-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--pane);
+  border: 1px solid var(--line);
+}
+.product-stock-box p { margin: 0; color: var(--muted); }
+.product-stock-box strong { color: var(--text); font-weight: 500; }
+
+.detail-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.85rem;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  font-size: 0.9rem;
+}
+.detail-stock.available { color: var(--moss); }
+.detail-stock.unavailable { color: var(--rust); }
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+/* contact */
+.contact-panel {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: var(--pane);
+  border: 1px solid var(--line);
+}
+.contact-panel h3 { margin: 0 0 0.4rem; font: 500 1.35rem var(--serif); }
+.contact-panel p { margin: 0 0 1.25rem; color: var(--muted); }
+.contact-button,
+.messenger-button {
+  display: inline-block;
+  margin: 0 0.6rem 0.6rem 0;
+  padding: 0.8rem 1.5rem;
+  border: 1px solid var(--brass);
+  border-radius: 2px;
+  font-weight: 500;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.contact-button { background: var(--brass); color: var(--bg); }
+.contact-button:hover { background: transparent; color: var(--brass); }
+.messenger-button { border-color: var(--moss); color: var(--moss); }
+.messenger-button:hover { background: var(--moss); color: var(--bg); }
+
+/* ---------- Description ---------- */
+.product-description {
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+}
+.product-description h2 { margin: 0 0 1rem; font: 300 clamp(1.8rem, 3.5vw, 2.5rem) / 1.1 var(--serif); }
+.product-description p {
+  max-width: 65ch;
+  margin: 0;
+  color: #c3cec0;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 860px) {
+  .product-layout { grid-template-columns: 1fr; }
+}

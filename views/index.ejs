@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D’Gardener | Plant Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/index.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>D<i>’</i>GARDENER</h2>
+        <a href="/">Home</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg" aria-hidden="true">
+            <div class="hero-slide active"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+        </div>
+        <p class="hero-kicker">Welcome to D’Gardener</p>
+        <h1>Bring Nature<br>Into Your Home.</h1>
+        <p class="hero-lead">Discover a beautiful collection of plants that bring life, freshness, and natural beauty into your home and garden. Find the perfect greenery to brighten your space and create a more relaxing, refreshing environment.</p>
+        <a href="#plants" class="btn">Explore Plants</a>
+    </section>
+
+    <section class="plants" id="plants">
+        <h2>Our Plant Collection</h2>
+        <p>Explore our available plants and prices.</p>
+        <div class="catalog-filters">
+
+            <input
+                type="text"
+                id="publicSearch"
+                placeholder="Search plants..."
+            >
+
+            <select id="publicCategory">
+                <option value="">All Categories</option>
+
+                <% [...new Set(plants.map(p => p.category).filter(Boolean))].forEach(category => { %>
+                    <option value="<%= category.toLowerCase() %>">
+                        <%= category %>
+                    </option>
+                <% }) %>
+            </select>
+
+            <select id="publicStock">
+                <option value="">All Plants</option>
+                <option value="available">Available</option>
+                <option value="out">Out of Stock</option>
+            </select>
+
+        </div>
+
+        <p id="publicNoResults" class="no-results" style="display:none;">
+            No matching plants found.
+        </p>
+        <div class="plant-grid">
+            <% if (plants && plants.length > 0) { %>
+                <% plants.forEach(plant => { %>
+
+                    <a href="/plant/<%= plant.id %>"
+                        class="plant-detail-link public-plant-item"
+                        data-name="<%= plant.name.toLowerCase() %>"
+                        data-category="<%= (plant.category || '').toLowerCase() %>"
+                        data-stock="<%= plant.stock %>">
+
+                        <div class="plant-card">
+
+                            <% if (plant.image_url) { %>
+                                <img src="<%= plant.image_url %>" alt="<%= plant.name %>">
+                            <% } else { %>
+                                <div class="no-image">🌱</div>
+                            <% } %>
+
+                            <div class="plant-info">
+                                <h3><%= plant.name %></h3>
+                                <p><%= plant.category || 'Garden Plant' %></p>
+
+                                <h3 class="price">
+                                    ₱<%= Number(plant.price).toFixed(2) %>
+                                </h3>
+
+                                <% if (plant.stock > 0) { %>
+                                    <span class="available">
+                                        <%= plant.stock %> available
+                                    </span>
+                                <% } else { %>
+                                    <span class="unavailable">Out of stock</span>
+                                <% } %>
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                <% }); %>
+            <% } else { %>
+                <div class="empty">
+                    <h3>No plants available yet.</h3>
+                    <p>Our plant collection will appear here soon.</p>
+                </div>
+            <% } %>
+        </div>
+    </section>
+
+    <footer>
+        <p>Developed by Ken buena.༊</p>
+        <p>© 2026 D’Gardener. All Rights Reserved.</p>
+    </footer>
+
+        <script>
+        const publicSearch = document.getElementById('publicSearch');
+        const publicCategory = document.getElementById('publicCategory');
+        const publicStock = document.getElementById('publicStock');
+
+        if (publicSearch) {
+
+            function filterPublicPlants() {
+
+                const search = publicSearch.value.toLowerCase().trim();
+                const category = publicCategory.value;
+                const stockStatus = publicStock.value;
+
+                const plants = document.querySelectorAll('.public-plant-item');
+                let visibleCount = 0;
+
+                plants.forEach(plant => {
+
+                    const name = plant.dataset.name;
+                    const plantCategory = plant.dataset.category;
+                    const stock = Number(plant.dataset.stock);
+
+                    const matchesSearch = name.includes(search);
+
+                    const matchesCategory =
+                        !category || plantCategory === category;
+
+                    let matchesStock = true;
+
+                    if (stockStatus === 'available') {
+                        matchesStock = stock > 0;
+                    } else if (stockStatus === 'out') {
+                        matchesStock = stock === 0;
+                    }
+
+                    const show =
+                        matchesSearch && matchesCategory && matchesStock;
+
+                    plant.style.display = show ? '' : 'none';
+
+                    if (show) visibleCount++;
+
+                });
+
+                document.getElementById('publicNoResults').style.display =
+                    visibleCount === 0 ? 'block' : 'none';
+            }
+
+            publicSearch.addEventListener('input', filterPublicPlants);
+            publicCategory.addEventListener('change', filterPublicPlants);
+            publicStock.addEventListener('change', filterPublicPlants);
+
+        }
+    </script>
+
+    <!-- Supabase Realtime -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        const supabaseUrl = "<%= supabaseUrl %>";
+        const supabaseKey = "<%= supabasePublishableKey %>";
+
+        const realtimeClient = window.supabase.createClient(
+            supabaseUrl,
+            supabaseKey
+        );
+
+        realtimeClient
+            .channel('plants-realtime')
+            .on(
+                'postgres_changes',
+                {
+                    event: '*',
+                    schema: 'public',
+                    table: 'plants'
+                },
+                () => {
+                    window.location.reload();
+                }
+            )
+            .subscribe();
+    </script>
+    <script>
+        const slides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+
+        setInterval(() => {
+            const nextSlide = (currentSlide + 1) % slides.length;
+
+            slides[nextSlide].classList.add('active');
+
+            slides[currentSlide].classList.remove('active');
+
+            currentSlide = nextSlide;
+
+        }, 5000);
+    </script>
+
+</body>
+</html>

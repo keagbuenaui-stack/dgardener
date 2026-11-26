@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D’Gardener Admin Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <nav class="admin-navbar">
+        <h2>D<i>’</i>GARDENER</h2>
+
+        <button type="button" class="logout-btn" id="logoutBtn">
+            Logout
+        </button>
+    </nav>
+
+    <main class="admin-container">
+
+        <h1>Dashboard</h1>
+        <p>Welcome, <span id="adminEmail">Admin</span></p>
+
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <h3>Total Products</h3>
+                <h2 id="totalProducts">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Plant Stock</h3>
+                <h2 id="totalStock">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Low Stock</h3>
+                <h2 id="lowStock">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Out of Stock</h3>
+                <h2 id="outOfStock">0</h2>
+            </div>
+
+        </section>
+
+        <section class="admin-products">
+
+            <div class="section-heading">
+                <h2>Plant Inventory</h2>
+
+                <a href="add-plant.html" class="add-plant-btn">
+                    + Add New Plant
+                </a>
+            </div>
+
+            <div class="inventory-filters">
+
+                <input
+                    type="text"
+                    id="plantSearch"
+                    placeholder="Search plant name..."
+                >
+
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+
+                <select id="stockFilter">
+                    <option value="">All Stock Status</option>
+                    <option value="available">Available</option>
+                    <option value="low">Low Stock</option>
+                    <option value="out">Out of Stock</option>
+                </select>
+
+                <select id="sortFilter">
+                    <option value="">Default Order</option>
+                    <option value="name-asc">Name (A-Z)</option>
+                    <option value="name-desc">Name (Z-A)</option>
+                    <option value="price-asc">Price (Lowest First)</option>
+                    <option value="price-desc">Price (Highest First)</option>
+                    <option value="stock-asc">Stock (Lowest First)</option>
+                    <option value="stock-desc">Stock (Highest First)</option>
+                </select>
+
+            </div>
+
+            <p id="noSearchResults" class="no-results" style="display:none;">
+                No matching plants found.
+            </p>
+
+            <p id="loadingMessage">Loading plant inventory...</p>
+
+            <p id="dashboardError" style="display:none;">
+                Unable to load dashboard. Please refresh the page.
+            </p>
+
+            <div class="inventory-table-wrapper">
+
+                <table class="inventory-table">
+
+                    <thead>
+                        <tr>
+                            <th>Plant</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="inventoryBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="emptyInventory" style="display:none;">
+                No plants added yet.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/admin/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D’Gardener Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <nav class="admin-navbar">
+        <h2>D<i>’</i>GARDENER</h2>
+
+        <form action="/admin/logout" method="POST">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </nav>
+
+    <main class="admin-container">
+
+        <h1>Dashboard</h1>
+        <p>Welcome, <%= admin.email %></p>
+
+        <section class="dashboard-stats">
+            <div class="stat-card">
+                <h3>Total Products</h3>
+                <h2><%= totalProducts %></h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Plant Stock</h3>
+                <h2><%= totalStock %></h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Low Stock</h3>
+                <h2><%= lowStock %></h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Out of Stock</h3>
+                <h2><%= outOfStock %></h2>
+            </div>
+        </section>
+
+        <section class="admin-products">
+
+            <div class="section-heading">
+                <h2>Plant Inventory</h2>
+
+                <a href="/admin/plants/add" class="add-plant-btn">
+                    + Add New Plant
+                </a>
+            </div>
+
+            <% if (plants.length > 0) { %>
+
+                <% 
+                    const categories = [...new Set(
+                        plants
+                            .map(p => (p.category || '').trim())
+                            .filter(Boolean)
+                    )].sort((a, b) => a.localeCompare(b));
+                %>
+
+                <div class="inventory-filters">
+
+                    <input
+                        type="text"
+                        id="plantSearch"
+                        placeholder="Search plant name..."
+                    >
+
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+
+                        <% categories.forEach(category => { %>
+                            <option value="<%= category.toLowerCase() %>">
+                                <%= category %>
+                            </option>
+                        <% }) %>
+                    </select>
+
+                    <select id="stockFilter">
+                        <option value="">All Stock Status</option>
+                        <option value="available">Available</option>
+                        <option value="low">Low Stock</option>
+                        <option value="out">Out of Stock</option>
+                    </select>
+
+                    <select id="sortFilter">
+                        <option value="">Default Order</option>
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="price-asc">Price (Lowest First)</option>
+                        <option value="price-desc">Price (Highest First)</option>
+                        <option value="stock-asc">Stock (Lowest First)</option>
+                        <option value="stock-desc">Stock (Highest First)</option>
+                    </select>
+
+                </div>
+
+                <p id="noSearchResults" class="no-results" style="display:none;">
+                    No matching plants found.
+                </p>
+
+                <div class="inventory-table-wrapper">
+
+                    <table class="inventory-table">
+
+                        <thead>
+                            <tr>
+                                <th>Plant</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% plants.forEach(plant => { 
+                                const plantCategory = (plant.category || '').trim();
+                            %>
+
+                                <tr
+                                    class="inventory-item"
+                                    data-name="<%= plant.name.toLowerCase() %>"
+                                    data-category="<%= plantCategory.toLowerCase() %>"
+                                    data-stock="<%= plant.stock %>"
+                                    data-price="<%= plant.price %>"
+                                >
+
+                                    <td>
+                                        <div class="inventory-plant">
+
+                                            <% if (plant.image_url) { %>
+                                                <img
+                                                    src="<%= plant.image_url %>"
+                                                    alt="<%= plant.name %>"
+                                                >
+                                            <% } else { %>
+                                                <div class="inventory-no-image">
+                                                    No Image
+                                                </div>
+                                            <% } %>
+
+                                            <strong><%= plant.name %></strong>
+
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <%= plantCategory || 'Not Set' %>
+                                    </td>
+
+                                    <td>
+                                        ₱<%= Number(plant.price).toFixed(2) %>
+                                    </td>
+
+                                    <td>
+                                        <form
+                                            action="/admin/plants/stock/<%= plant.id %>"
+                                            method="POST"
+                                            class="table-stock-form"
+                                        >
+                                            <input
+                                                type="hidden"
+                                                name="_csrf"
+                                                value="<%= csrfToken %>"
+                                            >
+
+                                            <input
+                                                type="number"
+                                                name="stock"
+                                                min="0"
+                                                step="1"
+                                                value="<%= plant.stock %>"
+                                                required
+                                            >
+
+                                            <button type="submit">
+                                                Update
+                                            </button>
+                                        </form>
+                                    </td>
+
+                                    <td>
+                                        <% if (plant.stock === 0) { %>
+                                            <span class="stock-badge out">
+                                                Out of Stock
+                                            </span>
+                                        <% } else if (plant.stock <= 5) { %>
+                                            <span class="stock-badge low">
+                                                Low Stock
+                                            </span>
+                                        <% } else { %>
+                                            <span class="stock-badge available">
+                                                Available
+                                            </span>
+                                        <% } %>
+                                    </td>
+
+                                    <td>
+                                        <div class="table-actions">
+
+                                            <a
+                                                href="/admin/plants/edit/<%= plant.id %>"
+                                                class="edit-btn"
+                                            >
+                                                Edit
+                                            </a>
+
+                                            <form
+                                                action="/admin/plants/delete/<%= plant.id %>"
+                                                method="POST"
+                                                onsubmit="return confirm('Are you sure you want to delete this plant?');"
+                                            >
+                                                <input
+                                                    type="hidden"
+                                                    name="_csrf"
+                                                    value="<%= csrfToken %>"
+                                                >
+
+                                                <button
+                                                    type="submit"
+                                                    class="delete-btn"
+                                                >
+                                                    Delete
+                                                </button>
+                                            </form>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                            <% }) %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            <% } else { %>
+
+                <p>No plants added yet.</p>
+
+            <% } %>
+
+        </section>
+
+    </main>
+
+    <script>
+        const searchInput = document.getElementById('plantSearch');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const stockFilter = document.getElementById('stockFilter');
+        const sortFilter = document.getElementById('sortFilter');
+
+        if (searchInput) {
+
+            function filterPlants() {
+
+                const search = searchInput.value.toLowerCase().trim();
+                const category = categoryFilter.value;
+                const stockStatus = stockFilter.value;
+                const sortValue = sortFilter.value;
+
+                const tableBody = document.querySelector('.inventory-table tbody');
+
+                const plants = Array.from(
+                    document.querySelectorAll('.inventory-item')
+                );
+
+                let visibleCount = 0;
+
+                plants.forEach(plant => {
+
+                    const name = plant.dataset.name;
+                    const plantCategory = plant.dataset.category;
+                    const stock = Number(plant.dataset.stock);
+
+                    const matchesSearch = name.includes(search);
+
+                    const matchesCategory =
+                        !category || plantCategory === category;
+
+                    let matchesStock = true;
+
+                    if (stockStatus === 'available') {
+                        matchesStock = stock > 5;
+                    } else if (stockStatus === 'low') {
+                        matchesStock = stock > 0 && stock <= 5;
+                    } else if (stockStatus === 'out') {
+                        matchesStock = stock === 0;
+                    }
+
+                    const show =
+                        matchesSearch && matchesCategory && matchesStock;
+
+                    plant.style.display = show ? '' : 'none';
+
+                    if (show) visibleCount++;
+
+                });
+
+                plants.sort((a, b) => {
+
+                    const nameA = a.dataset.name;
+                    const nameB = b.dataset.name;
+
+                    const priceA = Number(a.dataset.price);
+                    const priceB = Number(b.dataset.price);
+
+                    const stockA = Number(a.dataset.stock);
+                    const stockB = Number(b.dataset.stock);
+
+                    switch (sortValue) {
+
+                        case 'name-asc':
+                            return nameA.localeCompare(nameB);
+
+                        case 'name-desc':
+                            return nameB.localeCompare(nameA);
+
+                        case 'price-asc':
+                            return priceA - priceB;
+
+                        case 'price-desc':
+                            return priceB - priceA;
+
+                        case 'stock-asc':
+                            return stockA - stockB;
+
+                        case 'stock-desc':
+                            return stockB - stockA;
+
+                        default:
+                            return 0;
+                    }
+
+                });
+
+                plants.forEach(plant => {
+                    tableBody.appendChild(plant);
+                });
+
+                document.getElementById('noSearchResults').style.display =
+                    visibleCount === 0 ? 'block' : 'none';
+            }
+
+            searchInput.addEventListener('input', filterPlants);
+            categoryFilter.addEventListener('change', filterPlants);
+            stockFilter.addEventListener('change', filterPlants);
+            sortFilter.addEventListener('change', filterPlants);
+
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+/* base.css – shared by every page: palette, type, navbar, buttons, footer */
+:root {
+  color-scheme: dark;
+  --bg: #0a110e;
+  --pane: #101a15;
+  --pane-2: #15231c;
+  --line: #26392f;
+  --moss: #8fae7a;
+  --fern: #4f7a5a;
+  --brass: #c9a45c;
+  --rust: #b9765f;
+  --text: #e0e7dc;
+  --muted: #8c9d90;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Hanken Grotesk', system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem var(--gutter);
+  background: rgba(10, 17, 14, 0.82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.navbar h2 {
+  margin: 0;
+  font: 500 1.2rem var(--serif);
+  letter-spacing: 0.14em;
+}
+.navbar h2 i { font-style: normal; color: var(--brass); }
+.navbar a { color: var(--muted); font-size: 0.95rem; transition: color 0.2s; }
+.navbar a:hover { color: var(--text); }
+.navbar .logo {
+  margin: 0;
+  font: 500 1.2rem var(--serif);
+  letter-spacing: 0.14em;
+  color: var(--text);
+}
+.navbar .logo i { font-style: normal; color: var(--brass); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.7rem;
+  border: 1px solid var(--brass);
+  border-radius: 2px;
+  color: var(--brass);
+  font-weight: 500;
+  transition: background 0.25s, color 0.25s;
+}
+.btn:hover { background: var(--brass); color: var(--bg); }
+
+/* Footer */
+footer {
+  padding: 2.5rem var(--gutter);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+footer p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

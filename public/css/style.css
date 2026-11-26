@@ -1,0 +1,788 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f7faf6;
+    color: #243b2b;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #315b3b;
+}
+
+.hero {
+    min-height: 420px;
+    padding: 100px 8%;
+    background: #1e4931;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin: 18px 0;
+}
+
+.hero p {
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    background: #a6d6a9;
+    color: #183d25;
+    padding: 13px 25px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+.plants {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.plants h2 {
+    margin-bottom: 12px;
+}
+
+.empty {
+    margin-top: 30px;
+    padding: 45px;
+    background: white;
+    border-radius: 10px;
+    color: #777;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #1e4931;
+    color: white;
+}
+
+
+.plant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.plant-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.plant-card img,
+.no-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.no-image {
+    display: grid;
+    place-items: center;
+    background: #e5f1e6;
+    font-size: 50px;
+}
+
+.plant-info {
+    padding: 20px;
+}
+
+.plant-info p {
+    color: #777;
+    margin: 8px 0;
+}
+
+.price {
+    color: #287443;
+    margin: 12px 0;
+}
+
+.available {
+    color: #287443;
+    font-size: 13px;
+}
+
+.unavailable {
+    color: #dc2626;
+    font-size: 13px;
+}
+
+.empty {
+    grid-column: 1 / -1;
+}
+
+
+/* PRODUCT DETAIL PAGE */
+
+.product-detail-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.product-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.main-image-container {
+    width: 100%;
+    height: 430px;
+    background: #f3f7f1;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.main-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.thumbnail-gallery {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.thumbnail {
+    width: 90px;
+    height: 90px;
+    padding: 3px;
+    border: 2px solid transparent;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbnail.active {
+    border-color: #287a45;
+}
+
+.product-information {
+    padding: 10px 0;
+}
+
+.product-category {
+    color: #54845e;
+    margin-bottom: 10px;
+}
+
+.product-information h1 {
+    font-size: 32px;
+    color: #234b30;
+    margin-bottom: 15px;
+}
+
+.product-price {
+    color: #287a45;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.product-stock {
+    margin-bottom: 25px;
+}
+
+.contact-panel {
+    background: #f3f7f1;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.contact-panel h3 {
+    color: #234b30;
+    margin-bottom: 8px;
+}
+
+.contact-panel p {
+    margin-bottom: 20px;
+    color: #647067;
+}
+
+.contact-button,
+.messenger-button {
+    display: block;
+    text-align: center;
+    padding: 13px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.contact-button {
+    background: #287a45;
+    color: white;
+}
+
+.messenger-button {
+    background: #1877f2;
+    color: white;
+}
+
+.product-description {
+    margin-top: 45px;
+    padding: 25px;
+    background: #f8faf7;
+    border-radius: 12px;
+}
+
+.product-description h2 {
+    color: #234b30;
+    margin-bottom: 15px;
+}
+
+.product-description p {
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+@media (max-width: 768px) {
+    .product-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .main-image-container {
+        height: 320px;
+    }
+
+    .product-information h1 {
+        font-size: 26px;
+    }
+}
+
+.plant-detail-link {
+    color: inherit;
+    text-decoration: none;
+    display: block;
+}
+
+.plant-detail-link:hover .plant-card {
+    transform: translateY(-5px);
+    transition: 0.3s ease;
+}
+
+.edit-plant-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 18px;
+    background: #287a45;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.edit-plant-btn:hover {
+    background: #1e6035;
+}
+
+/* PLANT MANAGEMENT BUTTONS */
+
+.plant-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.edit-btn,
+.delete-btn {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background: #287a45;
+    color: white;
+}
+
+.delete-btn {
+    background: #dc3545;
+    color: white;
+}
+
+.plant-actions form {
+    margin: 0;
+}
+
+/* INVENTORY SEARCH AND FILTERS */
+
+.inventory-filters {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.inventory-filters input,
+.inventory-filters select {
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+}
+
+.inventory-filters input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.inventory-filters select {
+    min-width: 170px;
+}
+
+#noSearchResults {
+    color: #777;
+    padding: 20px 0;
+}
+
+@media (max-width: 600px) {
+    .inventory-filters {
+        flex-direction: column;
+    }
+
+    .inventory-filters input,
+    .inventory-filters select {
+        width: 100%;
+    }
+}
+
+/* QUICK STOCK UPDATE */
+
+.stock-update-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.stock-update-form input {
+    width: 85px;
+    padding: 9px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+.stock-update-form button {
+    padding: 9px 14px;
+    background: #287a45;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+/* INVENTORY TABLE */
+
+.inventory-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+.inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.inventory-table th {
+    background: #f3f7f1;
+    color: #234b30;
+    text-align: left;
+    padding: 16px;
+    font-size: 14px;
+}
+
+.inventory-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 14px;
+}
+
+.inventory-table tbody tr:hover {
+    background: #f9fbf8;
+}
+
+.inventory-plant {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 170px;
+}
+
+.inventory-plant img,
+.inventory-no-image {
+    width: 55px;
+    height: 55px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.inventory-no-image {
+    background: #e8eee8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #647067;
+}
+
+.stock-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.stock-badge.available {
+    background: #e4f5e9;
+    color: #287a45;
+}
+
+.stock-badge.low {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.stock-badge.out {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.table-stock-form {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.table-stock-form input {
+    width: 65px;
+    padding: 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+.table-stock-form button {
+    padding: 8px 10px;
+    background: #287a45;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.table-actions {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
+
+.table-actions form {
+    margin: 0;
+}
+
+.table-actions .edit-btn,
+.table-actions .delete-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* PUBLIC CATALOG FILTERS */
+
+.catalog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.catalog-filters input,
+.catalog-filters select {
+    padding: 12px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+}
+
+.catalog-filters input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.catalog-filters select {
+    min-width: 160px;
+}
+
+#publicNoResults {
+    text-align: center;
+    padding: 25px;
+    color: #647067;
+}
+
+
+/* IMPROVED PLANT DETAILS PAGE */
+
+.product-breadcrumb {
+    margin: 20px 0;
+    color: #718078;
+    font-size: 14px;
+}
+
+.product-breadcrumb a {
+    color: #287a45;
+    text-decoration: none;
+}
+
+.product-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: start;
+    margin-top: 25px;
+}
+
+.product-gallery {
+    width: 100%;
+}
+
+.main-image-container {
+    width: 100%;
+    height: 430px;
+    background: #f1f5f0;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.main-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-image-placeholder {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #718078;
+    font-size: 45px;
+}
+
+.product-image-placeholder p {
+    font-size: 14px;
+}
+
+.thumbnail-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.thumbnail {
+    width: 85px;
+    height: 85px;
+    padding: 3px;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    background: white;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.thumbnail.active {
+    border-color: #287a45;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.product-information {
+    padding: 10px 0;
+}
+
+.product-category {
+    color: #287a45;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.product-information h1 {
+    font-size: 32px;
+    margin: 12px 0;
+    color: #243b2b;
+}
+
+.product-price {
+    color: #287a45;
+    font-size: 29px;
+    margin: 15px 0;
+}
+
+.product-stock-box {
+    padding: 15px;
+    background: #f5f8f4;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.detail-stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: bold;
+}
+
+.detail-stock.available {
+    color: #287a45;
+}
+
+.detail-stock.unavailable {
+    color: #b42318;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: #287a45;
+    border-radius: 50%;
+}
+
+.product-stock-box p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #647067;
+}
+
+.contact-panel {
+    padding: 22px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    margin-top: 20px;
+    background: white;
+}
+
+.contact-panel h3 {
+    margin-bottom: 8px;
+    color: #243b2b;
+}
+
+.contact-panel p {
+    color: #647067;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.contact-button,
+.messenger-button {
+    display: block;
+    text-align: center;
+    padding: 13px;
+    border-radius: 8px;
+    margin-top: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact-button {
+    background: #287a45;
+    color: white;
+}
+
+.messenger-button {
+    background: #e9f0ff;
+    color: #0866ff;
+}
+
+.product-description {
+    margin-top: 45px;
+    padding: 25px;
+    background: #f5f8f4;
+    border-radius: 12px;
+}
+
+.product-description h2 {
+    color: #243b2b;
+    margin-bottom: 15px;
+}
+
+.product-description p {
+    color: #526057;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+@media (max-width: 768px) {
+
+    .product-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .main-image-container {
+        height: 320px;
+    }
+
+    .product-information h1 {
+        font-size: 26px;
+    }
+
+    .product-description {
+        margin-top: 30px;
+    }
+
+}
