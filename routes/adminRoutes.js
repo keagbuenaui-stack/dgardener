@@ -95,10 +95,11 @@ const loginLimiter = rateLimit({
 });
 
 // COOKIE OPTIONS
+// COOKIE OPTIONS
 const cookieOptions = {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
     maxAge: 60 * 60 * 1000,
     path: '/'
 };
@@ -106,7 +107,7 @@ const cookieOptions = {
 const clearCookieOptions = {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
     path: '/'
 };
 
