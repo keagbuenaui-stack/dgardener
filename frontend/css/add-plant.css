@@ -171,3 +171,90 @@
   background: var(--pane);
   color: var(--text);
 }
+
+
+/* ---------- Mobile Responsive Design ---------- */
+
+@media (max-width: 600px) {
+    .admin-container {
+        width: 100%;
+        padding: 1.25rem 1rem;
+    }
+
+    .admin-container > h1 {
+        font-size: 1.8rem;
+    }
+
+    .admin-container > p {
+        font-size: 0.82rem;
+    }
+
+    .plant-form {
+        margin-top: 1.25rem;
+        padding: 1rem;
+        border-radius: 3px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .form-col,
+    .form-photos {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .form-photos {
+        padding: 1.25rem 0 0;
+        border-left: none;
+        border-top: 1px solid var(--line);
+    }
+
+    .field-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .plant-form label,
+    .plant-form h3 {
+        font-size: 0.82rem;
+    }
+
+    .plant-form h3 {
+        font-size: 1.1rem;
+    }
+
+    .plant-form input,
+    .plant-form textarea,
+    .plant-form select {
+        width: 100%;
+        margin-bottom: 1rem;
+        padding: 0.65rem 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .plant-form input[type="file"] {
+        padding: 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    .plant-form input[type="file"]::file-selector-button {
+        margin-right: 0.4rem;
+        padding: 0.35rem 0.55rem;
+        font-size: 0.75rem;
+    }
+
+    .form-note {
+        font-size: 0.75rem;
+        line-height: 1.5;
+    }
+
+    .plant-form .add-plant-btn {
+        width: 100%;
+        margin-top: 1rem;
+        padding: 0.75rem 1rem;
+        font-size: 0.85rem;
+    }
+}
