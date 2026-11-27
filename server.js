@@ -18,11 +18,11 @@ app.use(helmet({
 }));
 
 // CORS CONFIGURATION
-const allowedOrigins = [
-    ...(process.env.FRONTEND_URL || '').split(','),
-    'http://localhost:5500',
-    'http://127.0.0.1:5500'
-].map(origin => origin.trim().replace(/\/$/, '')).filter(Boolean);
+const allowedOrigins = (
+    process.env.FRONTEND_URL || 'http://localhost:5500'
+)
+    .split(',')
+    .map(origin => origin.trim().replace(/\/$/, ''));
 
 app.use(cors({
     origin: (origin, callback) => {
