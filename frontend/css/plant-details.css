@@ -156,3 +156,103 @@ body {
 @media (max-width: 860px) {
   .product-layout { grid-template-columns: 1fr; }
 }
+
+
+/* ---------- Mobile Responsive Design ---------- */
+
+@media (max-width: 600px) {
+    .product-detail-container {
+        padding: 1.5rem 1rem 3rem;
+    }
+
+    .product-breadcrumb {
+        font-size: 0.78rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .product-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .main-image-container {
+        aspect-ratio: 4 / 3.8;
+    }
+
+    .main-image-container::after {
+        inset: 8px;
+    }
+
+    .thumbnail-gallery {
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+    }
+
+    .thumbnail {
+        width: 60px;
+        height: 60px;
+    }
+
+    .product-category {
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .product-information h1 {
+        font-size: 2.2rem;
+    }
+
+    .product-price {
+        font-size: 1.5rem;
+        margin: 0.75rem 0 1.25rem;
+    }
+
+    .product-stock-box {
+        padding: 0.8rem;
+        gap: 0.5rem;
+        font-size: 0.82rem;
+    }
+
+    .detail-stock {
+        font-size: 0.78rem;
+        padding: 0.2rem 0.65rem;
+    }
+
+    .contact-panel {
+        margin-top: 1rem;
+        padding: 1rem;
+    }
+
+    .contact-panel h3 {
+        font-size: 1.15rem;
+    }
+
+    .contact-panel p {
+        font-size: 0.82rem;
+        margin-bottom: 1rem;
+    }
+
+    .contact-button,
+    .messenger-button {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 0.7rem 0.8rem;
+        font-size: 0.85rem;
+        margin: 0 0 0.6rem;
+    }
+
+    .product-description {
+        margin-top: 2.5rem;
+        padding-top: 1.75rem;
+    }
+
+    .product-description h2 {
+        font-size: 1.7rem;
+    }
+
+    .product-description p {
+        font-size: 0.85rem;
+        line-height: 1.7;
+    }
+}

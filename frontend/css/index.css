@@ -286,3 +286,99 @@
     width: fit-content;
     padding: 0.85rem 1.8rem;
 }
+
+
+/* ---------- Mobile Responsive Design ---------- */
+
+@media (max-width: 600px) {
+    .hero {
+        min-height: 65vh;
+        padding: 4rem 1rem;
+    }
+
+    .hero-kicker {
+        font-size: 0.8rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.5rem, 12vw, 3.8rem);
+    }
+
+    .hero-lead {
+        font-size: 0.9rem;
+        margin: 1rem 0 1.5rem;
+    }
+
+    .hero .btn {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.85rem;
+    }
+
+    .plants {
+        padding: 3rem 1rem;
+    }
+
+    .plants h2 {
+        font-size: 2rem;
+    }
+
+    .plants > p {
+        font-size: 0.85rem;
+    }
+
+    .catalog-filters {
+        gap: 0.5rem;
+        margin: 1.5rem 0;
+    }
+
+    .catalog-filters input,
+    .catalog-filters select {
+        flex: 1 1 100%;
+        width: 100%;
+        padding: 0.65rem 0.8rem;
+        font-size: 0.85rem;
+    }
+
+    .plant-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .plant-info {
+        padding: 0.8rem;
+    }
+
+    .plant-info h3 {
+        font-size: 1rem;
+    }
+
+    .plant-info p {
+        font-size: 0.78rem;
+    }
+
+    .plant-info .price {
+        font-size: 1rem;
+        margin: 0.6rem 0;
+    }
+
+    .available,
+    .unavailable {
+        padding: 0.15rem 0.5rem;
+        font-size: 0.7rem;
+    }
+
+    .no-image {
+        font-size: 2.5rem;
+    }
+
+    .empty {
+        padding: 2.5rem 1rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .plant-grid {
+        grid-template-columns: 1fr;
+    }
+}
