@@ -141,21 +141,6 @@ async function loadContactInformation() {
             messenger.textContent = "Message on Facebook";
 
             container.appendChild(messenger);
-
-            const installMessage = document.createElement("p");
-            installMessage.className = "messenger-install-message";
-            installMessage.textContent = "Don't have Messenger installed?";
-
-            const installLink = document.createElement("a");
-            installLink.href = "https://www.messenger.com/download";
-            installLink.target = "_blank";
-            installLink.rel = "noopener noreferrer";
-            installLink.textContent = "Download Messenger";
-
-            installMessage.appendChild(document.createTextNode(" "));
-            installMessage.appendChild(installLink);
-
-            container.appendChild(installMessage);
         }
 
         if (!config.ownerPhone && !config.messengerUrl) {
