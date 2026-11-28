@@ -69,12 +69,83 @@
 
                 <div class="form-col form-photos">
 
+                    <h3>Plant Photos</h3>
+
+                    <!-- ALL PHOTO PREVIEWS AT THE TOP -->
+                    <div class="photo-preview-section">
+                        <div class="photo-preview-grid">
+
+                            <div class="preview-item">
+                                <span>Main Photo</span>
+                                <div id="mainPhotoPreview" class="photo-preview"></div>
+                            </div>
+
+                            <div class="preview-item">
+                                <span>Additional 1</span>
+                                <div id="galleryPreview1" class="photo-preview"></div>
+                            </div>
+
+                            <div class="preview-item">
+                                <span>Additional 2</span>
+                                <div id="galleryPreview2" class="photo-preview"></div>
+                            </div>
+
+                            <div class="preview-item">
+                                <span>Additional 3</span>
+                                <div id="galleryPreview3" class="photo-preview"></div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- MAIN PHOTO UPLOAD -->
                     <h3>Main Plant Photo</h3>
 
                     <label for="mainImage">Upload Main Photo</label>
                     <input type="file" id="mainImage" name="mainImage"
                            accept="image/jpeg,image/png,image/webp" required>
 
+                    <input
+                        type="file"
+                        id="cameraImage"
+                        accept="image/*"
+                        capture="environment"
+                        hidden
+                    >
+
+                    <button type="button" class="camera-btn" id="openCameraBtn">
+                        📷 Open Camera
+                    </button>
+
+                    <!-- CAMERA CHOICE POPUP -->
+                    <div class="camera-modal" id="cameraModal">
+                        <div class="camera-modal-content">
+                            <button type="button" class="camera-close" id="closeCameraModal">
+                                &times;
+                            </button>
+
+                            <h3>Where should we save the photo?</h3>
+                            <p>Choose the photo placement.</p>
+
+                            <button type="button" class="camera-option" id="captureMain">
+                                <span>📷</span>
+                                <span>
+                                    <strong>Main Photo</strong>
+                                    <small>Use as the main plant image</small>
+                                </span>
+                            </button>
+
+                            <button type="button" class="camera-option" id="captureAdditional">
+                                <span>🖼️</span>
+                                <span>
+                                    <strong>Additional Photo</strong>
+                                    <small>Use in the additional photo gallery</small>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ADDITIONAL PHOTO UPLOADS -->
                     <h3>Additional Plant Photos</h3>
 
                     <label for="galleryImage1">Additional Photo 1 (Optional)</label>
@@ -90,7 +161,7 @@
                            accept="image/jpeg,image/png,image/webp">
 
                     <p class="form-note">
-                        Upload up to 3 additional photos.
+                        Upload up to 3 additional photos. Images are automatically compressed before uploading.
                     </p>
 
                 </div>
