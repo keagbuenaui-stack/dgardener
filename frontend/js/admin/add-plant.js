@@ -1,3 +1,4 @@
+
 const form = document.getElementById('addPlantForm');
 const message = document.getElementById('formMessage');
 const saveButton = document.getElementById('savePlantBtn');
@@ -87,7 +88,6 @@ cameraImageInput.addEventListener('change', () => {
 
     targetInput.files = transfer.files;
 
-    // UPDATE THE PHOTO PREVIEW
     targetInput.dispatchEvent(new Event('change', {
         bubbles: true
     }));
@@ -101,6 +101,31 @@ function formatSize(bytes) {
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+// COMPRESSION SUMMARY
+function getCompressionSummary(originalFiles, compressedFiles) {
+    const originalSize = originalFiles.reduce(
+        (total, file) => total + file.size, 0
+    );
+
+    const compressedSize = compressedFiles.reduce(
+        (total, file) => total + file.size, 0
+    );
+
+    const saved = Math.max(0, originalSize - compressedSize);
+
+    const percentage = originalSize > 0
+        ? Math.max(0, (saved / originalSize) * 100)
+        : 0;
+
+    return {
+        totalPhotos: originalFiles.length,
+        originalSize,
+        compressedSize,
+        saved,
+        percentage
+    };
 }
 
 // SHOW PHOTO PREVIEW
@@ -172,7 +197,6 @@ async function compressImage(file) {
     }
 
     const image = await loadImage(file);
-
     const maxDimension = 1200;
 
     const scale = Math.min(
@@ -212,7 +236,7 @@ async function compressImage(file) {
 
     const originalName = file.name.replace(/\.[^/.]+$/, '');
 
-    const compressedFile = new File(
+    return new File(
         [blob],
         `${originalName}.webp`,
         {
@@ -220,8 +244,6 @@ async function compressImage(file) {
             lastModified: Date.now()
         }
     );
-
-    return compressedFile;
 }
 
 // COMPRESS SELECTED PHOTOS
@@ -260,13 +282,32 @@ form.addEventListener('submit', async (event) => {
     saveButton.textContent = 'Compressing photos...';
 
     try {
+        // GET ALL ORIGINAL PHOTOS
+        const originalFiles = [
+            mainImageInput.files[0],
+            ...galleryInputs
+                .map(input => input.files[0])
+                .filter(Boolean)
+        ];
+
+        // COMPRESS MAIN AND GALLERY PHOTOS
         const compressedImages = await compressSelectedImages();
 
-        message.textContent =
-            `Main photo compressed to ${formatSize(compressedImages.main.size)}.`;
+        // GET ALL COMPRESSED PHOTOS
+        const compressedFiles = [
+            compressedImages.main,
+            ...compressedImages.gallery
+        ];
+
+        // CALCULATE TOTAL COMPRESSION
+        const summary = getCompressionSummary(
+            originalFiles,
+            compressedFiles
+        );
 
         saveButton.textContent = 'Saving plant...';
 
+        // GET CSRF TOKEN
         const csrfResponse = await fetch(`${API_URL}/admin/api/csrf`, {
             credentials: 'include'
         });
@@ -277,6 +318,11 @@ form.addEventListener('submit', async (event) => {
 
         const csrfData = await csrfResponse.json();
 
+        if (!csrfData.csrfToken) {
+            throw new Error('Unable to get security token.');
+        }
+
+        // PREPARE FORM DATA
         const formData = new FormData(form);
 
         formData.delete('mainImage');
@@ -290,6 +336,7 @@ form.addEventListener('submit', async (event) => {
 
         formData.append('_csrf', csrfData.csrfToken);
 
+        // SEND TO BACKEND
         const response = await fetch(`${API_URL}/admin/api/plants`, {
             method: 'POST',
             credentials: 'include',
@@ -302,8 +349,21 @@ form.addEventListener('submit', async (event) => {
             throw new Error(result.error || 'Unable to save plant.');
         }
 
-        message.textContent = 'Plant added successfully!';
+        // SHOW SUCCESS AND TOTAL COMPRESSION SUMMARY
+        message.style.color = 'green';
 
+        message.innerHTML = `
+            <strong>Plant added successfully!</strong><br><br>
+            <strong>Photo Compression Summary</strong><br>
+            Total Photos: ${summary.totalPhotos}<br>
+            Original Size: ${formatSize(summary.originalSize)}<br>
+            Compressed Size: ${formatSize(summary.compressedSize)}<br>
+            Space Saved: ${formatSize(summary.saved)}
+            (${summary.percentage.toFixed(1)}%)<br><br>
+            Returning to dashboard...
+        `;
+
+        // RESET FORM
         form.reset();
 
         document.querySelectorAll('.photo-preview').forEach(preview => {
@@ -312,14 +372,15 @@ form.addEventListener('submit', async (event) => {
 
         cameraTarget = null;
 
+        // RETURN TO DASHBOARD
         setTimeout(() => {
             window.location.href = 'dashboard.html';
-        }, 1000);
+        }, 3000);
 
     } catch (error) {
         message.textContent = error.message;
+        message.style.color = 'red';
 
-    } finally {
         saveButton.disabled = false;
         saveButton.textContent = 'Save Plant';
     }

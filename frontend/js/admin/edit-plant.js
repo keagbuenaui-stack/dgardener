@@ -23,6 +23,30 @@ function formatSize(bytes) {
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+function getCompressionSummary(originalFiles, compressedFiles) {
+    const originalSize = originalFiles.reduce(
+        (total, file) => total + file.size, 0
+    );
+
+    const compressedSize = compressedFiles.reduce(
+        (total, file) => total + file.size, 0
+    );
+
+    const saved = Math.max(0, originalSize - compressedSize);
+
+    const percentage = originalSize > 0
+        ? Math.max(0, (saved / originalSize) * 100)
+        : 0;
+
+    return {
+        totalPhotos: originalFiles.length,
+        originalSize,
+        compressedSize,
+        saved,
+        percentage
+    };
+}
+
 // LOAD IMAGE
 function loadImage(file) {
     return new Promise((resolve, reject) => {
@@ -175,34 +199,51 @@ editPlantForm.addEventListener('submit', async event => {
         formData.delete('mainImage');
         formData.delete('galleryImages');
 
-        // COMPRESS NEW MAIN PHOTO IF SELECTED
+        // GET ALL NEWLY SELECTED PHOTOS
+        const originalFiles = [];
+
         if (mainImageInput.files[0]) {
-            const compressedMain = await compressImage(
-                mainImageInput.files[0]
-            );
-
-            formData.append('mainImage', compressedMain);
-
-            showMessage(
-                `Main photo compressed to ${formatSize(compressedMain.size)}.`,
-                false
-            );
+            originalFiles.push(mainImageInput.files[0]);
         }
 
-        // COMPRESS NEW GALLERY PHOTOS IF SELECTED
         const galleryFiles = Array.from(galleryImagesInput.files);
 
         if (galleryFiles.length > 3) {
             throw new Error('You can upload a maximum of 3 additional photos.');
         }
 
+        originalFiles.push(...galleryFiles);
+
+        // STORE COMPRESSED PHOTOS
+        const compressedFiles = [];
+
+        // COMPRESS NEW MAIN PHOTO
+        if (mainImageInput.files[0]) {
+            const compressedMain = await compressImage(
+                mainImageInput.files[0]
+            );
+
+            formData.append('mainImage', compressedMain);
+            compressedFiles.push(compressedMain);
+        }
+
+        // COMPRESS NEW GALLERY PHOTOS
         for (const file of galleryFiles) {
             const compressed = await compressImage(file);
+
             formData.append('galleryImages', compressed);
+            compressedFiles.push(compressed);
         }
+
+        // CALCULATE COMPRESSION SUMMARY
+        const summary = getCompressionSummary(
+            originalFiles,
+            compressedFiles
+        );
 
         saveChangesBtn.textContent = 'Saving changes...';
 
+        // GET CSRF TOKEN
         const csrfResponse = await fetch(
             `${API_URL}/admin/api/csrf`,
             { credentials: 'include' }
@@ -216,6 +257,7 @@ editPlantForm.addEventListener('submit', async event => {
 
         formData.append('_csrf', csrfData.csrfToken);
 
+        // UPDATE PLANT
         const response = await fetch(
             `${API_URL}/admin/api/plants/${plantId}`,
             {
@@ -236,15 +278,31 @@ editPlantForm.addEventListener('submit', async event => {
             throw new Error(result.error || 'Unable to update plant.');
         }
 
-        showMessage('Plant updated successfully!', false);
+        // SHOW SUCCESS AND COMPRESSION SUMMARY
+        formMessage.style.color = 'green';
+
+        if (summary.totalPhotos > 0) {
+            formMessage.innerHTML = `
+                <strong>Plant updated successfully!</strong><br><br>
+                <strong>Photo Compression Summary</strong><br>
+                Total Photos: ${summary.totalPhotos}<br>
+                Original Size: ${formatSize(summary.originalSize)}<br>
+                Compressed Size: ${formatSize(summary.compressedSize)}<br>
+                Space Saved: ${formatSize(summary.saved)}
+                (${summary.percentage.toFixed(1)}%)<br><br>
+                Returning to dashboard...
+            `;
+        } else {
+            formMessage.textContent =
+                'Plant updated successfully! Returning to dashboard...';
+        }
 
         setTimeout(() => {
             window.location.href = 'dashboard.html';
-        }, 1000);
+        }, 3000);
 
     } catch (error) {
         showMessage(error.message);
-    } finally {
         saveChangesBtn.disabled = false;
         saveChangesBtn.textContent = 'Save Changes';
     }
