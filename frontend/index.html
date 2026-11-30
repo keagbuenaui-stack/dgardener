@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,20 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>D’Gardener | Plant Collection</title>
 
+    <!-- enables scroll animations only when JS is running -->
+    <script>document.documentElement.classList.add('js');</script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
 
+    <div class="scroll-progress" aria-hidden="true"></div>
+
     <nav class="navbar">
         <h2>D<i>’</i>GARDENER</h2>
         <a href="index.html">Home</a>
     </nav>
 
+    <!-- ================= HERO ================= -->
     <section class="hero">
         <div class="hero-bg" aria-hidden="true">
             <div class="hero-slide active"></div>
@@ -36,27 +41,133 @@
             <div class="hero-slide"></div>
             <div class="hero-slide"></div>
             <div class="hero-slide"></div>
-            <div class="hero-slide"></div>
         </div>
 
-        <p class="hero-kicker">Welcome to D’Gardener</p>
-        <h1>Bring Nature<br>Into Your Home.</h1>
+        <div class="hero-content">
+            <p class="hero-kicker">Welcome to D’Gardener</p>
+            <h1>Bring Nature<br>Into Your Home.</h1>
 
-        <p class="hero-lead">
-            Discover a beautiful collection of plants that bring life,
-            freshness, and natural beauty into your home and garden.
-            Find the perfect greenery to brighten your space and create
-            a more relaxing, refreshing environment.
-        </p>
+            <p class="hero-lead">
+                Discover a beautiful collection of plants that bring life,
+                freshness, and natural beauty into your home and garden.
+                Find the perfect greenery to brighten your space and create
+                a more relaxing, refreshing environment.
+            </p>
 
-        <a href="#plants" class="btn">Explore Plants</a>
+            <a href="#plants" class="btn">Explore Plants</a>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true">
+            <span>Scroll</span>
+            <i></i>
+        </div>
     </section>
 
-    <section class="plants" id="plants">
-        <h2>Our Plant Collection</h2>
-        <p>Explore our available plants and prices.</p>
+    <!-- ================= INTRO ================= -->
+    <section class="intro reveal-group">
+        <p class="eyebrow">Our Philosophy</p>
+        <h2>Every home deserves<br>a little <em>green</em> to grow into.</h2>
+        <div class="intro-line"></div>
+        <p>
+            We handpick healthy, thriving plants and care for them
+            until they find their place with you. From sculptural leaves
+            to sweet harvests and seasonal blooms, there is a plant here
+            for every corner, every light and every lifestyle.
+        </p>
+    </section>
 
-        <div class="catalog-filters">
+    <!-- ================= SHOWCASE (3 CATEGORIES) ================= -->
+    <section class="showcase" aria-label="Plant categories">
+
+        <!-- 01 Ornamental -->
+        <article class="feature">
+            <div class="feature-photo">
+                <!-- PHOTO SLOT: delete the span below and uncomment the img -->
+                <!-- <img src="/images/ornamental.jpg" alt="Ornamental plants"> -->
+                <span class="photo-placeholder">Photo<small>/images/ornamental.jpg</small></span>
+            </div>
+
+            <div class="feature-text">
+                <p class="feature-num">01</p>
+                <p class="eyebrow">Ornamental Plants</p>
+                <h3>Living décor for every corner.</h3>
+                <p class="feature-desc">
+                    Bold leaves, sculptural shapes and rich textures that turn
+                    bare shelves and quiet corners into calm, green focal points.
+                    Beautiful all year round and easy to love, even for beginners.
+                </p>
+                <ul class="feature-tags">
+                    <li>Indoor friendly</li>
+                    <li>Low maintenance</li>
+                    <li>Year-round beauty</li>
+                </ul>
+                <a href="#plants" class="feature-link" data-filter="ornamental">Browse ornamental plants <span>→</span></a>
+            </div>
+        </article>
+
+        <!-- 02 Fruit Bearing -->
+        <article class="feature feature--flip">
+            <div class="feature-photo">
+                <!-- PHOTO SLOT: delete the span below and uncomment the img -->
+                <!-- <img src="/images/fruit-bearing.jpg" alt="Fruit bearing plants"> -->
+                <span class="photo-placeholder">Photo<small>/images/fruit-bearing.jpg</small></span>
+            </div>
+
+            <div class="feature-text">
+                <p class="feature-num">02</p>
+                <p class="eyebrow">Fruit Bearing Plants</p>
+                <h3>Grow something you can taste.</h3>
+                <p class="feature-desc">
+                    From juicy citrus to sweet tropical favorites, fruit-bearing
+                    plants bring shade, fragrance and a harvest worth waiting for.
+                    Fresh fruit, picked right from your own backyard.
+                </p>
+                <ul class="feature-tags">
+                    <li>Homegrown harvest</li>
+                    <li>Garden &amp; patio</li>
+                    <li>Fresh and fragrant</li>
+                </ul>
+                <a href="#plants" class="feature-link" data-filter="fruit">Browse fruit bearing plants <span>→</span></a>
+            </div>
+        </article>
+
+        <!-- 03 Flowering -->
+        <article class="feature">
+            <div class="feature-photo">
+                <!-- PHOTO SLOT: delete the span below and uncomment the img -->
+                <!-- <img src="/images/flowering.jpg" alt="Flowering plants"> -->
+                <span class="photo-placeholder">Photo<small>/images/flowering.jpg</small></span>
+            </div>
+
+            <div class="feature-text">
+                <p class="feature-num">03</p>
+                <p class="eyebrow">Flowering Plants</p>
+                <h3>Color that arrives in bloom.</h3>
+                <p class="feature-desc">
+                    Soft petals, vivid colors and sweet scents that make every
+                    season feel like a celebration. Perfect for gifting, for
+                    brightening a balcony, or for filling a garden with life.
+                </p>
+                <ul class="feature-tags">
+                    <li>Seasonal blooms</li>
+                    <li>Great for gifts</li>
+                    <li>Attracts butterflies</li>
+                </ul>
+                <a href="#plants" class="feature-link" data-filter="flower">Browse flowering plants <span>→</span></a>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- ================= PLANT COLLECTION ================= -->
+    <section class="plants" id="plants">
+        <div class="plants-head reveal-group">
+            <p class="eyebrow">The Collection</p>
+            <h2>Our Plant Collection</h2>
+            <p>Explore our available plants and prices.</p>
+        </div>
+
+        <div class="catalog-filters reveal">
             <input type="text" id="publicSearch" placeholder="Search plants...">
 
             <select id="publicCategory">
@@ -87,5 +198,6 @@
     <script src="js/config.js"></script>
     <script src="js/plants.js"></script>
     <script src="js/home.js"></script>
+    <script src="js/reveal.js"></script>
 </body>
 </html>

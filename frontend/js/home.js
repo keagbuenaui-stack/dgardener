@@ -17,9 +17,9 @@ function filterPublicPlants() {
         let matchesStock = true;
 
         if (stockStatus === "available") {
-            matchesStock = Number(plant.stock) > 0;
+            matchesStock = plant.availability === "available";
         } else if (stockStatus === "out") {
-            matchesStock = Number(plant.stock) === 0;
+            matchesStock = plant.availability !== "available";
         }
 
         return matchesSearch && matchesCategory && matchesStock;
