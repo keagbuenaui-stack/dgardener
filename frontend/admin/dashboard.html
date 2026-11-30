@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,6 +27,7 @@
         <h1>Dashboard</h1>
         <p>Welcome, <span id="adminEmail">Admin</span></p>
 
+        <!-- STATS -->
         <section class="dashboard-stats">
 
             <div class="stat-card">
@@ -35,18 +35,51 @@
                 <h2 id="totalProducts">0</h2>
             </div>
 
-            <div class="stat-card">
+            <div class="stat-card stat-card--available">
                 <h3>Available Plants</h3>
-                <p id="availablePlants">0</p>
+                <h2 id="availablePlants">0</h2>
             </div>
 
-            <div class="stat-card">
+            <div class="stat-card stat-card--out">
                 <h3>Out of Stock</h3>
                 <h2 id="outOfStock">0</h2>
             </div>
 
         </section>
 
+        <!-- PLANT CATEGORY OVERVIEW -->
+        <section class="category-overview">
+            <div class="section-heading">
+                <div>
+                    <h2>Plant Categories</h2>
+                    <p>See how your plant collection is distributed.</p>
+                </div>
+            </div>
+
+            <div id="categoryOverview" class="category-grid">
+                <p class="category-loading">Loading categories...</p>
+            </div>
+        </section>
+
+        <!-- RECENT ACTIVITY -->
+        <section class="recent-activity-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Activity</h2>
+                    <p>Latest changes to your plant collection.</p>
+                </div>
+            </div>
+
+            <div id="activityList" class="activity-list" aria-live="polite">
+                <p class="activity-loading">Loading recent activity...</p>
+            </div>
+
+            <button type="button" id="toggleActivityBtn" class="toggle-activity-btn" hidden>
+                Show All Activities
+            </button>
+        </section>
+
+        <!-- PLANT INVENTORY -->
         <section class="admin-products">
 
             <div class="section-heading">
@@ -63,26 +96,25 @@
                     type="text"
                     id="plantSearch"
                     placeholder="Search plant name..."
+                    aria-label="Search plants"
                 >
 
-                <select id="categoryFilter">
+                <select id="categoryFilter" aria-label="Filter by category">
                     <option value="">All Categories</option>
                 </select>
 
-                <select id="stockFilter">
+                <select id="stockFilter" aria-label="Filter by availability">
                     <option value="">All Availability</option>
                     <option value="available">Available</option>
                     <option value="out_of_stock">Out of Stock</option>
                 </select>
 
-                <select id="sortFilter">
+                <select id="sortFilter" aria-label="Sort plants">
                     <option value="">Default Order</option>
                     <option value="name-asc">Name (A-Z)</option>
                     <option value="name-desc">Name (Z-A)</option>
                     <option value="price-asc">Price (Lowest First)</option>
                     <option value="price-desc">Price (Highest First)</option>
-                    <option value="stock-asc">Stock (Lowest First)</option>
-                    <option value="stock-desc">Stock (Highest First)</option>
                 </select>
 
             </div>
@@ -101,16 +133,17 @@
 
                 <table class="inventory-table">
 
-                <thead>
-                    <tr>
-                        <th>Plant</th>
-                        <th>Category</th>
-                        <th>Price</th>
-                        <th>Update Availability</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
+                    <thead>
+                        <tr>
+                            <th scope="col">Plant</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Update Availability</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+
                     <tbody id="inventoryBody"></tbody>
 
                 </table>

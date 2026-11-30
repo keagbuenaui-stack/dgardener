@@ -1,4 +1,4 @@
-
+// adminRoutes.js
 const express = require('express');
 const router = express.Router();
 
@@ -250,6 +250,27 @@ async function removeOldPlantImages(paths) {
     }
 }
 
+
+// HELPER: RECORD ADMIN ACTIVITY
+async function logActivity(action, plantName, details = '') {
+    try {
+        const { error } = await supabase
+            .from('admin_activity')
+            .insert([{
+                action,
+                plant_name: plantName,
+                details
+            }]);
+
+        if (error) {
+            console.error('Activity logging error:', error);
+        }
+    } catch (error) {
+        console.error('Activity logging error:', error);
+    }
+}
+
+
 // API ADMIN AUTHENTICATION
 async function requireAdminApi(req, res, next) {
     try {
@@ -359,6 +380,38 @@ router.post(
         }
     }
 );
+
+
+// GET RECENT ADMIN ACTIVITY
+router.get('/api/activity', requireAdminApi, async (req, res) => {
+    try {
+        const { data, error } = await supabase
+            .from('admin_activity')
+            .select('id, action, plant_name, details, created_at')
+            .order('created_at', { ascending: false })
+            .limit(10);
+
+        if (error) {
+            console.error('Activity fetch error:', error);
+
+            return res.status(500).json({
+                error: 'Unable to load recent activity.'
+            });
+        }
+
+        return res.json({
+            activities: data || []
+        });
+
+    } catch (error) {
+        console.error('Activity API error:', error);
+
+        return res.status(500).json({
+            error: 'Unable to load recent activity.'
+        });
+    }
+});
+
 
 // ADMIN DASHBOARD API
 router.get(
@@ -509,6 +562,12 @@ router.post(
                 throw error;
             }
 
+            await logActivity(
+            'plant_added',
+            plantInput.name,
+            'A new plant was added to the inventory.'
+        );
+
             return res.status(201).json({
                 success: true,
                 message: 'Plant added successfully.'
@@ -611,6 +670,12 @@ router.put(
                 throw updateError;
             }
 
+            await logActivity(
+            'plant_updated',
+            plantInput.name,
+            'Plant information was updated.'
+        );
+
             const oldImagesToRemove = [];
 
             if (mainImageUrl !== oldPlant.image_url) {
@@ -678,6 +743,12 @@ router.delete(
                 throw deleteError;
             }
 
+            await logActivity(
+            'plant_deleted',
+            plant.name,
+            'A plant was removed from the inventory.'
+        );
+
             await removeOldPlantImages([
                 plant.image_url,
                 ...(plant.gallery_urls || [])
@@ -708,6 +779,18 @@ router.patch(
             const plantId = getPlantId(req.params.id);
             const { availability } = req.body;
 
+            const { data: existingPlant, error: fetchError } = await supabase
+            .from('plants')
+            .select('name, availability')
+            .eq('id', plantId)
+            .single();
+
+        if (fetchError || !existingPlant) {
+            return res.status(404).json({
+                error: 'Plant not found.'
+            });
+        }
+
             if (!plantId) {
                 return res.status(400).json({
                     error: 'Invalid plant ID.'
@@ -733,6 +816,14 @@ router.patch(
                 return res.status(404).json({
                     error: 'Plant not found or availability could not be updated.'
                 });
+            }
+
+            if (existingPlant.availability !== data.availability) {
+                await logActivity(
+                    'availability_changed',
+                    existingPlant.name,
+                    `Availability changed from ${existingPlant.availability} to ${data.availability}.`
+                );
             }
 
             return res.json({

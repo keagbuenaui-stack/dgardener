@@ -1,4 +1,4 @@
-
+// dashboard.js
 document.addEventListener('DOMContentLoaded', () => {
     const inventoryBody = document.getElementById('inventoryBody');
     const searchInput = document.getElementById('plantSearch');
@@ -10,6 +10,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const dashboardError = document.getElementById('dashboardError');
     const emptyInventory = document.getElementById('emptyInventory');
     const noSearchResults = document.getElementById('noSearchResults');
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, character => {
+            const entities = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            };
+
+            return entities[character];
+        });
+    }
 
     let plants = [];
 
@@ -27,6 +41,144 @@ document.addEventListener('DOMContentLoaded', () => {
         return data.csrfToken;
     }
 
+    // LOAD RECENT ACTIVITY
+    async function loadRecentActivity() {
+        const activityList = document.getElementById('activityList');
+        const toggleButton = document.getElementById('toggleActivityBtn');
+
+        if (!activityList) return;
+
+        try {
+            const response = await fetch(`${API_URL}/admin/api/activity`, {
+                credentials: 'include'
+            });
+
+            if (response.status === 401) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error('Unable to load recent activity.');
+            }
+
+            const data = await response.json();
+            const activities = data.activities || [];
+
+            activityList.replaceChildren();
+
+            if (activities.length === 0) {
+                activityList.innerHTML = `
+                    <p class="activity-empty">No recent activity yet.</p>
+                `;
+
+                if (toggleButton) {
+                    toggleButton.hidden = true;
+                }
+
+                return;
+            }
+
+            const actionLabels = {
+                plant_added: 'Plant Added',
+                plant_updated: 'Plant Updated',
+                plant_deleted: 'Plant Deleted',
+                availability_changed: 'Availability Changed'
+            };
+
+            const actionIcons = {
+                plant_added: '＋',
+                plant_updated: '✎',
+                plant_deleted: '−',
+                availability_changed: '↻'
+            };
+
+            activities.forEach((activity, index) => {
+                const item = document.createElement('div');
+                item.className = 'activity-item';
+
+                // Hide activities after the first three
+                if (index >= 3) {
+                    item.classList.add('activity-hidden');
+                }
+
+                const iconElement = document.createElement('div');
+                iconElement.className = `activity-icon ${activity.action}`;
+                iconElement.textContent = actionIcons[activity.action] || '•';
+
+                const content = document.createElement('div');
+                content.className = 'activity-content';
+
+                const heading = document.createElement('h3');
+                heading.textContent =
+                    actionLabels[activity.action] || 'Inventory Activity';
+
+                const plantName = document.createElement('strong');
+                plantName.textContent = activity.plant_name || 'Unknown Plant';
+
+                const details = document.createElement('p');
+                details.textContent = activity.details || '';
+
+                const time = document.createElement('span');
+                time.className = 'activity-time';
+
+                const date = new Date(activity.created_at);
+
+                time.textContent = isNaN(date.getTime())
+                    ? 'Unknown date'
+                    : date.toLocaleString('en-PH', {
+                        dateStyle: 'medium',
+                        timeStyle: 'short'
+                    });
+
+                content.append(
+                    heading,
+                    plantName,
+                    details,
+                    time
+                );
+
+                item.append(iconElement, content);
+                activityList.appendChild(item);
+            });
+
+            // SHOW ALL / SHOW LESS BUTTON
+            if (toggleButton) {
+                toggleButton.hidden = activities.length <= 3;
+                toggleButton.textContent = 'Show All Activities';
+
+                toggleButton.onclick = () => {
+                    const isExpanded =
+                        toggleButton.textContent === 'Show Less';
+
+                    activityList
+                        .querySelectorAll('.activity-hidden')
+                        .forEach(item => {
+                            item.style.display = isExpanded ? 'none' : 'flex';
+                        });
+
+                    toggleButton.textContent = isExpanded
+                        ? 'Show All Activities'
+                        : 'Show Less';
+                };
+            }
+
+        } catch (error) {
+            console.error('Recent activity error:', error);
+
+            activityList.innerHTML = `
+                <p class="activity-error">
+                    Unable to load recent activity.
+                </p>
+            `;
+
+            if (toggleButton) {
+                toggleButton.hidden = true;
+            }
+        }
+    }
+
+    // LOAD DASHBOARD
     async function loadDashboard() {
         try {
             const response = await fetch(`${API_URL}/admin/api/dashboard`, {
@@ -51,7 +203,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             updateStatistics();
             loadCategories();
+            renderCategoryOverview();
             displayPlants();
+
+            await loadRecentActivity();
 
             loadingMessage.style.display = 'none';
             dashboardError.style.display = 'none';
@@ -122,6 +277,55 @@ document.addEventListener('DOMContentLoaded', () => {
         )) {
             categoryFilter.value = selectedCategory;
         }
+    }
+
+    // RENDER CATEGORY OVERVIEW
+    function renderCategoryOverview() {
+        const container = document.getElementById('categoryOverview');
+
+        if (!container) return;
+
+        if (plants.length === 0) {
+            container.innerHTML = `
+                <p class="category-empty">No plants available yet.</p>
+            `;
+            return;
+        }
+
+        const categoryCounts = {};
+
+        plants.forEach(plant => {
+            const category = plant.category?.trim() || 'Uncategorized';
+
+            categoryCounts[category] =
+                (categoryCounts[category] || 0) + 1;
+        });
+
+        const categories = Object.entries(categoryCounts)
+            .sort((a, b) => b[1] - a[1]);
+
+        container.innerHTML = categories.map(([category, count]) => {
+            const percentage = (count / plants.length) * 100;
+
+            return `
+                <div class="category-card">
+                    <div class="category-info">
+                        <h3>${escapeHTML(category)}</h3>
+                        <span>${count} ${count === 1 ? 'plant' : 'plants'}</span>
+                    </div>
+
+                    <div class="category-progress">
+                        <div class="category-progress-fill"
+                            style="width: ${percentage}%">
+                        </div>
+                    </div>
+
+                    <p class="category-percentage">
+                        ${percentage.toFixed(1)}% of collection
+                    </p>
+                </div>
+            `;
+        }).join('');
     }
 
     // DISPLAY AND FILTER PLANTS
@@ -249,6 +453,15 @@ document.addEventListener('DOMContentLoaded', () => {
         updateButton.type = 'submit';
         updateButton.textContent = 'Update';
 
+        // Only enable "Update" when the dropdown value actually changes
+        const originalAvailability = availabilitySelect.value;
+        updateButton.disabled = true;
+
+        availabilitySelect.addEventListener('change', () => {
+            updateButton.disabled =
+                availabilitySelect.value === originalAvailability;
+        });
+
         availabilityForm.append(
             availabilitySelect,
             updateButton
@@ -301,6 +514,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 updateStatistics();
                 displayPlants();
+                await loadRecentActivity();
 
             } catch (error) {
                 alert(error.message);
@@ -382,8 +596,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 plants = plants.filter(item => item.id !== plant.id);
 
                 loadCategories();
+                renderCategoryOverview();
                 updateStatistics();
                 displayPlants();
+                await loadRecentActivity();
 
             } catch (error) {
                 alert(error.message);
@@ -394,7 +610,7 @@ document.addEventListener('DOMContentLoaded', () => {
         actionsContainer.append(editButton, deleteButton);
         actionsCell.appendChild(actionsContainer);
 
-        // ADD FIVE TABLE COLUMNS
+        // ADD TABLE COLUMNS
         row.append(
             plantCell,
             categoryCell,
