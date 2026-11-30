@@ -30,8 +30,22 @@ async function loadPlantDetails() {
         document.getElementById("plantCategory").textContent =
             plant.category || "Garden Plant";
 
-        document.getElementById("plantPrice").textContent =
-            `₱${Number(plant.price).toFixed(2)}`;
+        // Plant price
+        const plantPrice = document.getElementById("plantPrice");
+
+        const priceLabel = document.createElement("span");
+        priceLabel.className = "price-label";
+        priceLabel.textContent = "Starting from";
+
+        plantPrice.textContent = `₱${Number(plant.price).toFixed(2)}`;
+        plantPrice.classList.add("plant-detail-price");
+
+        const priceNote = document.createElement("p");
+        priceNote.className = "price-note";
+        priceNote.textContent = "Price may vary depending on size.";
+
+        plantPrice.insertAdjacentElement("beforebegin", priceLabel);
+        plantPrice.insertAdjacentElement("afterend", priceNote);
 
         document.getElementById("plantDescription").textContent =
             plant.description || "No description available yet.";
@@ -87,6 +101,7 @@ function loadPlantImages(plant) {
 
     images.forEach((url, index) => {
         const button = document.createElement("button");
+
         button.type = "button";
         button.className =
             index === 0 ? "thumbnail active" : "thumbnail";
@@ -125,9 +140,11 @@ async function loadContactInformation() {
 
         if (config.ownerPhone) {
             const phone = document.createElement("a");
+
             phone.href = `tel:${config.ownerPhone}`;
             phone.className = "contact-button";
             phone.textContent = "☎ Call Owner";
+
             container.appendChild(phone);
         }
 
@@ -148,6 +165,7 @@ async function loadContactInformation() {
 
     } catch (error) {
         console.error(error);
+
         container.textContent =
             "Contact information is currently unavailable.";
     }

@@ -51,7 +51,11 @@ function displayPlants(plants) {
                 <div class="plant-info">
                     <h3>${escapeHTML(plant.name)}</h3>
                     <p>${escapeHTML(plant.category || "Garden Plant")}</p>
+                    <br>
+                    <span class="price-label">Starting from</span>
                     <h3 class="price">₱${Number(plant.price).toFixed(2)}</h3>
+                    <p class="price-note">Price may vary depending on size.</p>
+                    <br>
                     ${
                         plant.availability === 'available'
                             ? `<span class="available">Available</span>`
@@ -67,6 +71,7 @@ function displayPlants(plants) {
 
 function loadCategories() {
     const categorySelect = document.getElementById("publicCategory");
+
     const categories = [...new Set(
         allPlants.map(plant => plant.category).filter(Boolean)
     )];
