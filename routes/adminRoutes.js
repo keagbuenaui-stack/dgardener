@@ -121,9 +121,14 @@ function getPlantId(value) {
 }
 
 // HELPER: VALIDATE PLANT INFORMATION
-function validatePlantInput({ name, price, stock }) {
+
+function validatePlantInput({ name, price, availability }) {
     const parsedPrice = Number(price);
-    const parsedStock = Number(stock);
+
+    const validAvailability = [
+        'available',
+        'out_of_stock'
+    ].includes(availability);
 
     if (
         typeof name !== 'string' ||
@@ -131,8 +136,7 @@ function validatePlantInput({ name, price, stock }) {
         name.trim().length > 150 ||
         !Number.isFinite(parsedPrice) ||
         parsedPrice < 0 ||
-        !Number.isInteger(parsedStock) ||
-        parsedStock < 0
+        !validAvailability
     ) {
         return null;
     }
@@ -140,9 +144,10 @@ function validatePlantInput({ name, price, stock }) {
     return {
         name: name.trim(),
         price: parsedPrice,
-        stock: parsedStock
+        availability
     };
 }
+
 
 // HELPER: GET ADMIN EMAIL
 function getAdminEmail() {
@@ -363,7 +368,7 @@ router.get(
         try {
             const { data: plants, error } = await supabase
                 .from('plants')
-                .select('id, name, category, price, stock, image_url')
+                .select('id, name, category, price, availability, image_url')
                 .order('created_at', { ascending: false });
 
             if (error) {
@@ -376,29 +381,23 @@ router.get(
 
             const totalProducts = plants.length;
 
-            const totalStock = plants.reduce(
-                (total, plant) => total + (plant.stock || 0),
-                0
-            );
-
-            const lowStock = plants.filter(
-                plant => plant.stock > 0 && plant.stock <= 5
+            const availablePlants = plants.filter(
+                plant => plant.availability === 'available'
             ).length;
 
             const outOfStock = plants.filter(
-                plant => plant.stock === 0
+                plant => plant.availability === 'out_of_stock'
             ).length;
 
             return res.json({
                 admin: {
                     email: req.admin.email
                 },
-                stats: {
-                    totalProducts,
-                    totalStock,
-                    lowStock,
-                    outOfStock
-                },
+            stats: {
+                totalProducts,
+                availablePlants,
+                outOfStock
+            },
                 plants
             });
 
@@ -464,7 +463,7 @@ router.post(
         const uploadedPaths = [];
 
         try {
-            const { name, category, price, stock, description } = req.body;
+            const { name, category, price, availability, description } = req.body;
 
             const mainImage = req.files?.mainImage?.[0];
             const galleryImages = req.files?.galleryImages || [];
@@ -472,12 +471,12 @@ router.post(
             const plantInput = validatePlantInput({
                 name,
                 price,
-                stock
+                availability
             });
 
             if (!plantInput || !mainImage) {
                 return res.status(400).json({
-                    error: 'Please provide a plant name, main photo, valid price, and valid stock.'
+                    error: 'Please provide a plant name, main photo, valid price, and availability.'
                 });
             }
 
@@ -500,7 +499,7 @@ router.post(
                     name: plantInput.name,
                     category: category?.trim() || null,
                     price: plantInput.price,
-                    stock: plantInput.stock,
+                    availability: plantInput.availability,
                     image_url: mainImageUrl,
                     gallery_urls: galleryUrls,
                     description: description?.trim() || null
@@ -549,12 +548,12 @@ router.put(
                 });
             }
 
-            const { name, category, price, stock, description } = req.body;
+            const { name, category, price, availability, description } = req.body;
 
             const plantInput = validatePlantInput({
                 name,
                 price,
-                stock
+                availability
             });
 
             if (!plantInput) {
@@ -601,7 +600,7 @@ router.put(
                     name: plantInput.name,
                     category: category?.trim() || null,
                     price: plantInput.price,
-                    stock: plantInput.stock,
+                    availability: plantInput.availability,
                     image_url: mainImageUrl,
                     gallery_urls: galleryUrls,
                     description: description?.trim() || null
@@ -699,15 +698,15 @@ router.delete(
     }
 );
 
-// QUICK UPDATE STOCK API
+// QUICK UPDATE AVAILABILITY API
 router.patch(
-    '/api/plants/:id/stock',
+    '/api/plants/:id/availability',
     requireAdminApi,
     doubleCsrfProtection,
     async (req, res) => {
         try {
             const plantId = getPlantId(req.params.id);
-            const stock = Number(req.body.stock);
+            const { availability } = req.body;
 
             if (!plantId) {
                 return res.status(400).json({
@@ -715,40 +714,43 @@ router.patch(
                 });
             }
 
-            if (!Number.isSafeInteger(stock) || stock < 0) {
+            if (!['available', 'out_of_stock'].includes(availability)) {
                 return res.status(400).json({
-                    error: 'Invalid stock value.'
+                    error: 'Invalid availability status.'
                 });
             }
 
             const { data, error } = await supabase
                 .from('plants')
-                .update({ stock })
+                .update({ availability })
                 .eq('id', plantId)
-                .select('id, stock')
+                .select('id, availability')
                 .single();
 
             if (error || !data) {
+                console.error('Availability update error:', error);
+
                 return res.status(404).json({
-                    error: 'Plant not found or stock could not be updated.'
+                    error: 'Plant not found or availability could not be updated.'
                 });
             }
 
             return res.json({
                 success: true,
-                message: 'Stock updated successfully.',
-                stock: data.stock
+                message: 'Availability updated successfully.',
+                availability: data.availability
             });
 
         } catch (error) {
-            console.error('Stock Update API error:', error);
+            console.error('Availability Update API error:', error);
 
             return res.status(500).json({
-                error: 'Unable to update stock.'
+                error: 'Unable to update availability.'
             });
         }
     }
 );
+
 
 // LOGOUT API
 router.post(
@@ -841,7 +843,7 @@ router.get('/dashboard', requireAdmin, async (req, res) => {
     try {
         const { data: plants, error } = await supabase
             .from('plants')
-            .select('id, name, price, stock, image_url')
+            .select('id, name, price, availability, image_url')
             .order('created_at', { ascending: false });
 
         if (error) {
@@ -851,17 +853,12 @@ router.get('/dashboard', requireAdmin, async (req, res) => {
 
         const totalProducts = plants.length;
 
-        const totalStock = plants.reduce(
-            (total, plant) => total + (plant.stock || 0),
-            0
-        );
-
-        const lowStock = plants.filter(
-            plant => plant.stock > 0 && plant.stock <= 5
+        const availablePlants = plants.filter(
+            plant => plant.availability === 'available'
         ).length;
 
         const outOfStock = plants.filter(
-            plant => plant.stock === 0
+            plant => plant.availability === 'out_of_stock'
         ).length;
 
         const csrfToken = generateCsrfToken(req, res);
@@ -870,8 +867,7 @@ router.get('/dashboard', requireAdmin, async (req, res) => {
             admin: req.admin,
             plants,
             totalProducts,
-            totalStock,
-            lowStock,
+            availablePlants,
             outOfStock,
             csrfToken
         });
@@ -914,7 +910,7 @@ router.post(
         const uploadedPaths = [];
 
         try {
-            const { name, category, price, stock, description } = req.body;
+            const { name, category, price, availability, description } = req.body;
 
             const mainImage = req.files?.mainImage?.[0];
             const galleryImages = req.files?.galleryImages || [];
@@ -922,7 +918,7 @@ router.post(
             const plantInput = validatePlantInput({
                 name,
                 price,
-                stock
+                availability
             });
 
             if (!plantInput || !mainImage) {
@@ -950,7 +946,7 @@ router.post(
                     name: plantInput.name,
                     category: category?.trim() || null,
                     price: plantInput.price,
-                    stock: plantInput.stock,
+                    availability: plantInput.availability,
                     image_url: mainImageUrl,
                     gallery_urls: galleryUrls,
                     description: description?.trim() || null
@@ -1026,12 +1022,12 @@ router.post(
                 return res.status(400).send('Invalid plant ID.');
             }
 
-            const { name, category, price, stock, description } = req.body;
+            const { name, category, price, availability, description } = req.body;
 
             const plantInput = validatePlantInput({
                 name,
                 price,
-                stock
+                availability
             });
 
             if (!plantInput) {
@@ -1076,7 +1072,7 @@ router.post(
                     name: plantInput.name,
                     category: category?.trim() || null,
                     price: plantInput.price,
-                    stock: plantInput.stock,
+                    availability: plantInput.availability,
                     image_url: mainImageUrl,
                     gallery_urls: galleryUrls,
                     description: description?.trim() || null

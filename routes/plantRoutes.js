@@ -53,7 +53,7 @@ router.get('/api/plants', async (req, res) => {
     try {
         const { data: plants, error } = await supabase
             .from('plants')
-            .select('id, name, category, price, stock, image_url, gallery_urls, description')
+            .select('id, name, category, price, availability, image_url, gallery_urls, description')
             .order('created_at', { ascending: false });
 
         if (error) {

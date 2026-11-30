@@ -36,13 +36,8 @@
             </div>
 
             <div class="stat-card">
-                <h3>Total Plant Stock</h3>
-                <h2 id="totalStock">0</h2>
-            </div>
-
-            <div class="stat-card">
-                <h3>Low Stock</h3>
-                <h2 id="lowStock">0</h2>
+                <h3>Available Plants</h3>
+                <p id="availablePlants">0</p>
             </div>
 
             <div class="stat-card">
@@ -75,10 +70,9 @@
                 </select>
 
                 <select id="stockFilter">
-                    <option value="">All Stock Status</option>
+                    <option value="">All Availability</option>
                     <option value="available">Available</option>
-                    <option value="low">Low Stock</option>
-                    <option value="out">Out of Stock</option>
+                    <option value="out_of_stock">Out of Stock</option>
                 </select>
 
                 <select id="sortFilter">
@@ -107,17 +101,16 @@
 
                 <table class="inventory-table">
 
-                    <thead>
-                        <tr>
-                            <th>Plant</th>
-                            <th>Category</th>
-                            <th>Price</th>
-                            <th>Stock</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-
+                <thead>
+                    <tr>
+                        <th>Plant</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Update Availability</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
                     <tbody id="inventoryBody"></tbody>
 
                 </table>

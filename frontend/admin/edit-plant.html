@@ -53,9 +53,11 @@
                         </div>
 
                         <div class="field">
-                            <label for="stock">Available Stock</label>
-                            <input type="number" id="stock" name="stock"
-                                   min="0" step="1" required>
+                        <label for="availability">Availability</label>
+                        <select id="availability" name="availability" required>
+                        <option value="available">Available</option>
+                        <option value="out_of_stock">Out of Stock</option>
+                        </select>
                         </div>
                     </div>
 

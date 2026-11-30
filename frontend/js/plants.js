@@ -53,9 +53,9 @@ function displayPlants(plants) {
                     <p>${escapeHTML(plant.category || "Garden Plant")}</p>
                     <h3 class="price">₱${Number(plant.price).toFixed(2)}</h3>
                     ${
-                        Number(plant.stock) > 0
-                            ? `<span class="available">${Number(plant.stock)} available</span>`
-                            : `<span class="unavailable">Out of stock</span>`
+                        plant.availability === 'available'
+                            ? `<span class="available">Available</span>`
+                            : `<span class="unavailable">Out of Stock</span>`
                     }
                 </div>
             </div>

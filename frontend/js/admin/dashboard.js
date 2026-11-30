@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const inventoryBody = document.getElementById('inventoryBody');
     const searchInput = document.getElementById('plantSearch');
     const categoryFilter = document.getElementById('categoryFilter');
-    const stockFilter = document.getElementById('stockFilter');
+    const availabilityFilter = document.getElementById('stockFilter');
     const sortFilter = document.getElementById('sortFilter');
 
     const loadingMessage = document.getElementById('loadingMessage');
@@ -55,6 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             loadingMessage.style.display = 'none';
             dashboardError.style.display = 'none';
+
             emptyInventory.style.display =
                 plants.length === 0 ? 'block' : 'none';
 
@@ -65,27 +66,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // UPDATE DASHBOARD STATISTICS
     function updateStatistics() {
         const totalProducts = plants.length;
-        const totalStock = plants.reduce(
-            (total, plant) => total + Number(plant.stock || 0), 0
-        );
-        const lowStock = plants.filter(
-            plant => Number(plant.stock) > 0 && Number(plant.stock) <= 5
-        ).length;
-        const outOfStock = plants.filter(
-            plant => Number(plant.stock) === 0
+
+        const availablePlants = plants.filter(
+            plant => plant.availability === 'available'
         ).length;
 
-        document.getElementById('totalProducts').textContent = totalProducts;
-        document.getElementById('totalStock').textContent = totalStock;
-        document.getElementById('lowStock').textContent = lowStock;
-        document.getElementById('outOfStock').textContent = outOfStock;
+        const outOfStock = plants.filter(
+            plant => plant.availability === 'out_of_stock'
+        ).length;
+
+        document.getElementById('totalProducts').textContent =
+            totalProducts;
+
+        document.getElementById('availablePlants').textContent =
+            availablePlants;
+
+        document.getElementById('outOfStock').textContent =
+            outOfStock;
 
         emptyInventory.style.display =
             plants.length === 0 ? 'block' : 'none';
     }
 
+    // LOAD CATEGORY FILTER
     function loadCategories() {
         const selectedCategory = categoryFilter.value;
 
@@ -118,48 +124,45 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // DISPLAY AND FILTER PLANTS
     function displayPlants() {
         const search = searchInput.value.toLowerCase().trim();
         const category = categoryFilter.value;
-        const stockStatus = stockFilter.value;
+        const availability = availabilityFilter.value;
         const sortValue = sortFilter.value;
 
         let filteredPlants = plants.filter(plant => {
             const name = (plant.name || '').toLowerCase();
             const plantCategory = (plant.category || '').toLowerCase();
-            const stock = Number(plant.stock);
 
             const matchesSearch = name.includes(search);
+
             const matchesCategory =
                 !category || plantCategory === category;
 
-            let matchesStock = true;
+            const matchesAvailability =
+                !availability || plant.availability === availability;
 
-            if (stockStatus === 'available') {
-                matchesStock = stock > 5;
-            } else if (stockStatus === 'low') {
-                matchesStock = stock > 0 && stock <= 5;
-            } else if (stockStatus === 'out') {
-                matchesStock = stock === 0;
-            }
-
-            return matchesSearch && matchesCategory && matchesStock;
+            return matchesSearch &&
+                matchesCategory &&
+                matchesAvailability;
         });
 
+        // SORT PLANTS
         filteredPlants.sort((a, b) => {
             switch (sortValue) {
                 case 'name-asc':
                     return (a.name || '').localeCompare(b.name || '');
+
                 case 'name-desc':
                     return (b.name || '').localeCompare(a.name || '');
+
                 case 'price-asc':
                     return Number(a.price) - Number(b.price);
+
                 case 'price-desc':
                     return Number(b.price) - Number(a.price);
-                case 'stock-asc':
-                    return Number(a.stock) - Number(b.stock);
-                case 'stock-desc':
-                    return Number(b.stock) - Number(a.stock);
+
                 default:
                     return 0;
             }
@@ -177,11 +180,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 : 'none';
     }
 
+    // CREATE PLANT TABLE ROW
     function createPlantRow(plant) {
         const row = document.createElement('tr');
         row.className = 'inventory-item';
 
-        // Plant name and image
+        // PLANT NAME AND IMAGE
         const plantCell = document.createElement('td');
         const plantContainer = document.createElement('div');
         plantContainer.className = 'inventory-plant';
@@ -205,50 +209,68 @@ document.addEventListener('DOMContentLoaded', () => {
         plantContainer.appendChild(name);
         plantCell.appendChild(plantContainer);
 
-        // Category
+        // CATEGORY
         const categoryCell = document.createElement('td');
         categoryCell.textContent = plant.category || 'Not Set';
 
-        // Price
+        // PRICE
         const priceCell = document.createElement('td');
         priceCell.textContent = `₱${Number(plant.price).toFixed(2)}`;
 
-        // Quick stock update
-        const stockCell = document.createElement('td');
-        const stockForm = document.createElement('form');
-        stockForm.className = 'stock-update-form';
+        // QUICK AVAILABILITY UPDATE
+        const availabilityCell = document.createElement('td');
 
-        const stockInput = document.createElement('input');
-        stockInput.type = 'number';
-        stockInput.min = '0';
-        stockInput.step = '1';
-        stockInput.value = Number(plant.stock);
-        stockInput.required = true;
-        stockInput.setAttribute('aria-label', `Stock for ${plant.name}`);
+        const availabilityForm = document.createElement('form');
+        availabilityForm.className = 'stock-update-form';
 
-        const stockButton = document.createElement('button');
-        stockButton.type = 'submit';
-        stockButton.textContent = 'Update';
+        const availabilitySelect = document.createElement('select');
+        availabilitySelect.setAttribute(
+            'aria-label',
+            `Availability for ${plant.name}`
+        );
 
-        stockForm.append(stockInput, stockButton);
+        const availableOption = document.createElement('option');
+        availableOption.value = 'available';
+        availableOption.textContent = 'Available';
 
-        stockForm.addEventListener('submit', async event => {
+        const outOfStockOption = document.createElement('option');
+        outOfStockOption.value = 'out_of_stock';
+        outOfStockOption.textContent = 'Out of Stock';
+
+        availabilitySelect.append(
+            availableOption,
+            outOfStockOption
+        );
+
+        availabilitySelect.value =
+            plant.availability || 'available';
+
+        const updateButton = document.createElement('button');
+        updateButton.type = 'submit';
+        updateButton.textContent = 'Update';
+
+        availabilityForm.append(
+            availabilitySelect,
+            updateButton
+        );
+
+        availabilityForm.addEventListener('submit', async event => {
             event.preventDefault();
 
-            const newStock = Number(stockInput.value);
+            const newAvailability = availabilitySelect.value;
 
-            if (!Number.isInteger(newStock) || newStock < 0) {
-                alert('Please enter a valid stock number.');
+            if (!['available', 'out_of_stock'].includes(newAvailability)) {
+                alert('Please select a valid availability status.');
                 return;
             }
 
-            stockButton.disabled = true;
+            updateButton.disabled = true;
 
             try {
                 const csrfToken = await getCsrfToken();
 
                 const response = await fetch(
-                    `${API_URL}/admin/api/plants/${plant.id}/stock`,
+                    `${API_URL}/admin/api/plants/${plant.id}/availability`,
                     {
                         method: 'PATCH',
                         credentials: 'include',
@@ -256,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             'Content-Type': 'application/json'
                         },
                         body: JSON.stringify({
-                            stock: newStock,
+                            availability: newAvailability,
                             _csrf: csrfToken
                         })
                     }
@@ -270,40 +292,41 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 if (!response.ok) {
-                    throw new Error(result.error || 'Unable to update stock.');
+                    throw new Error(
+                        result.error || 'Unable to update availability.'
+                    );
                 }
 
-                plant.stock = result.stock;
+                plant.availability = newAvailability;
+
                 updateStatistics();
                 displayPlants();
 
             } catch (error) {
                 alert(error.message);
-                stockButton.disabled = false;
+                updateButton.disabled = false;
             }
         });
 
-        stockCell.appendChild(stockForm);
+        availabilityCell.appendChild(availabilityForm);
 
-        // Status
+        // AVAILABILITY BADGE
         const statusCell = document.createElement('td');
         const statusBadge = document.createElement('span');
+
         statusBadge.className = 'stock-badge';
 
-        if (Number(plant.stock) === 0) {
-            statusBadge.classList.add('out');
-            statusBadge.textContent = 'Out of Stock';
-        } else if (Number(plant.stock) <= 5) {
-            statusBadge.classList.add('low');
-            statusBadge.textContent = 'Low Stock';
-        } else {
+        if (plant.availability === 'available') {
             statusBadge.classList.add('available');
             statusBadge.textContent = 'Available';
+        } else {
+            statusBadge.classList.add('out');
+            statusBadge.textContent = 'Out of Stock';
         }
 
         statusCell.appendChild(statusBadge);
 
-        // Actions
+        // ACTIONS
         const actionsCell = document.createElement('td');
         const actionsContainer = document.createElement('div');
         actionsContainer.className = 'table-actions';
@@ -351,7 +374,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 if (!response.ok) {
-                    throw new Error(result.error || 'Unable to delete plant.');
+                    throw new Error(
+                        result.error || 'Unable to delete plant.'
+                    );
                 }
 
                 plants = plants.filter(item => item.id !== plant.id);
@@ -369,11 +394,12 @@ document.addEventListener('DOMContentLoaded', () => {
         actionsContainer.append(editButton, deleteButton);
         actionsCell.appendChild(actionsContainer);
 
+        // ADD FIVE TABLE COLUMNS
         row.append(
             plantCell,
             categoryCell,
             priceCell,
-            stockCell,
+            availabilityCell,
             statusCell,
             actionsCell
         );
@@ -381,13 +407,13 @@ document.addEventListener('DOMContentLoaded', () => {
         return row;
     }
 
-    // Filters and sorting
+    // FILTERS AND SORTING
     searchInput.addEventListener('input', displayPlants);
     categoryFilter.addEventListener('change', displayPlants);
-    stockFilter.addEventListener('change', displayPlants);
+    availabilityFilter.addEventListener('change', displayPlants);
     sortFilter.addEventListener('change', displayPlants);
 
-    // Logout
+    // LOGOUT
     document.getElementById('logoutBtn').addEventListener('click', async () => {
         try {
             const csrfToken = await getCsrfToken();

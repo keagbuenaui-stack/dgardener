@@ -6,6 +6,9 @@ const saveChangesBtn = document.getElementById('saveChangesBtn');
 const params = new URLSearchParams(window.location.search);
 const plantId = params.get('id');
 
+const mainImageInput = document.getElementById('mainImage');
+const galleryImagesInput = document.getElementById('galleryImages');
+
 const mainPhoto = document.getElementById('currentMainPhoto');
 const galleryContainer = document.getElementById('currentGallery');
 
@@ -14,6 +17,91 @@ function showMessage(message, isError = true) {
     formMessage.style.color = isError ? 'red' : 'green';
 }
 
+function formatSize(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+// LOAD IMAGE
+function loadImage(file) {
+    return new Promise((resolve, reject) => {
+        const imageUrl = URL.createObjectURL(file);
+        const image = new Image();
+
+        image.onload = () => {
+            URL.revokeObjectURL(imageUrl);
+            resolve(image);
+        };
+
+        image.onerror = () => {
+            URL.revokeObjectURL(imageUrl);
+            reject(new Error(`Unable to read image: ${file.name}`));
+        };
+
+        image.src = imageUrl;
+    });
+}
+
+// COMPRESS IMAGE
+async function compressImage(file) {
+    if (!file) return null;
+
+    if (!file.type.startsWith('image/')) {
+        throw new Error(`${file.name} is not a valid image.`);
+    }
+
+    const image = await loadImage(file);
+    const maxDimension = 1200;
+
+    const scale = Math.min(
+        1,
+        maxDimension / Math.max(image.width, image.height)
+    );
+
+    const canvas = document.createElement('canvas');
+
+    canvas.width = Math.round(image.width * scale);
+    canvas.height = Math.round(image.height * scale);
+
+    const context = canvas.getContext('2d');
+
+    if (!context) {
+        throw new Error('Image compression is not supported by this browser.');
+    }
+
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    let quality = 0.78;
+    let blob;
+
+    for (let attempt = 0; attempt < 6; attempt++) {
+        blob = await new Promise(resolve => {
+            canvas.toBlob(resolve, 'image/webp', quality);
+        });
+
+        if (!blob) {
+            throw new Error('Unable to compress image.');
+        }
+
+        if (blob.size <= 150 * 1024) break;
+
+        quality -= 0.08;
+    }
+
+    const originalName = file.name.replace(/\.[^/.]+$/, '');
+
+    return new File(
+        [blob],
+        `${originalName}.webp`,
+        {
+            type: 'image/webp',
+            lastModified: Date.now()
+        }
+    );
+}
+
+// LOAD CURRENT PLANT
 async function loadPlant() {
     if (!plantId || !/^\d+$/.test(plantId) || Number(plantId) <= 0) {
         showMessage('Invalid plant ID.');
@@ -40,8 +128,12 @@ async function loadPlant() {
         document.getElementById('name').value = plant.name || '';
         document.getElementById('category').value = plant.category || '';
         document.getElementById('price').value = plant.price ?? '';
-        document.getElementById('stock').value = plant.stock ?? 0;
-        document.getElementById('description').value = plant.description || '';
+
+        document.getElementById('availability').value =
+            plant.availability || 'available';
+
+        document.getElementById('description').value =
+            plant.description || '';
 
         if (plant.image_url) {
             mainPhoto.src = plant.image_url;
@@ -50,10 +142,11 @@ async function loadPlant() {
             mainPhoto.style.display = 'none';
         }
 
-        galleryContainer.innerHTML = '';
+        galleryContainer.replaceChildren();
 
         (plant.gallery_urls || []).forEach(url => {
             const image = document.createElement('img');
+
             image.src = url;
             image.alt = 'Current plant photo';
             image.style.width = '100px';
@@ -68,13 +161,48 @@ async function loadPlant() {
     }
 }
 
-editPlantForm.addEventListener('submit', async (event) => {
+// SAVE CHANGES
+editPlantForm.addEventListener('submit', async event => {
     event.preventDefault();
 
     saveChangesBtn.disabled = true;
-    showMessage('Saving changes...', false);
+    saveChangesBtn.textContent = 'Preparing photos...';
 
     try {
+        const formData = new FormData(editPlantForm);
+
+        // REMOVE ORIGINAL IMAGE FILES FROM FORMDATA
+        formData.delete('mainImage');
+        formData.delete('galleryImages');
+
+        // COMPRESS NEW MAIN PHOTO IF SELECTED
+        if (mainImageInput.files[0]) {
+            const compressedMain = await compressImage(
+                mainImageInput.files[0]
+            );
+
+            formData.append('mainImage', compressedMain);
+
+            showMessage(
+                `Main photo compressed to ${formatSize(compressedMain.size)}.`,
+                false
+            );
+        }
+
+        // COMPRESS NEW GALLERY PHOTOS IF SELECTED
+        const galleryFiles = Array.from(galleryImagesInput.files);
+
+        if (galleryFiles.length > 3) {
+            throw new Error('You can upload a maximum of 3 additional photos.');
+        }
+
+        for (const file of galleryFiles) {
+            const compressed = await compressImage(file);
+            formData.append('galleryImages', compressed);
+        }
+
+        saveChangesBtn.textContent = 'Saving changes...';
+
         const csrfResponse = await fetch(
             `${API_URL}/admin/api/csrf`,
             { credentials: 'include' }
@@ -86,7 +214,6 @@ editPlantForm.addEventListener('submit', async (event) => {
             throw new Error(csrfData.error || 'Unable to get security token.');
         }
 
-        const formData = new FormData(editPlantForm);
         formData.append('_csrf', csrfData.csrfToken);
 
         const response = await fetch(
@@ -119,6 +246,7 @@ editPlantForm.addEventListener('submit', async (event) => {
         showMessage(error.message);
     } finally {
         saveChangesBtn.disabled = false;
+        saveChangesBtn.textContent = 'Save Changes';
     }
 });
 

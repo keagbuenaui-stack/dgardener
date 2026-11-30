@@ -39,16 +39,14 @@ async function loadPlantDetails() {
         const stockStatus = document.getElementById("stockStatus");
         const stockMessage = document.getElementById("stockMessage");
 
-        if (Number(plant.stock) > 0) {
-            stockStatus.textContent = "Available";
-            stockStatus.classList.add("available");
-            stockMessage.textContent =
-                `${plant.stock} plants currently in stock`;
+        if (plant.availability === 'available') {
+            stockStatus.textContent = 'Available';
+            stockStatus.classList.add('available');
+            stockMessage.textContent = 'This plant is currently available.';
         } else {
-            stockStatus.textContent = "Out of Stock";
-            stockStatus.classList.add("unavailable");
-            stockMessage.textContent =
-                "This plant is currently unavailable.";
+            stockStatus.textContent = 'Out of Stock';
+            stockStatus.classList.add('unavailable');
+            stockMessage.textContent = 'This plant is currently unavailable.';
         }
 
         loadPlantImages(plant);
