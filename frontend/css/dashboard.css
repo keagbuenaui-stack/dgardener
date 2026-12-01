@@ -406,3 +406,304 @@ body {
   .add-plant-btn { width: 100%; text-align: center; }
   .inventory-filters select { flex: 1 1 140px; }
 }
+
+
+/* =========================================
+   D'GARDENER — GLASSMORPHISM DESIGN UPGRADE
+   Add at the VERY BOTTOM of dashboard.css
+========================================= */
+
+/* ---------- Glass background ---------- */
+body {
+    background:
+        radial-gradient(
+            circle at 10% 5%,
+            rgba(113, 153, 91, 0.18),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(190, 157, 91, 0.12),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(91, 133, 83, 0.10),
+            transparent 38%
+        ),
+        var(--bg);
+    background-attachment: fixed;
+}
+
+/* ---------- Glass navbar ---------- */
+.admin-navbar {
+    background: color-mix(in srgb, var(--pane) 65%, transparent);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Glass statistic cards ---------- */
+.stat-card {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.075),
+        rgba(255, 255, 255, 0.018)
+    );
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.stat-card::before {
+    height: 3px;
+    opacity: 0.9;
+    filter: drop-shadow(0 0 7px var(--accent));
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.20),
+        0 0 22px color-mix(in srgb, var(--accent) 12%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Glass category cards ---------- */
+.category-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.065),
+        rgba(255, 255, 255, 0.015)
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--moss) 55%, transparent);
+}
+
+/* ---------- Glass activity panel ---------- */
+.activity-list {
+    padding: 0 1.5rem;
+    background: rgba(255, 255, 255, 0.025);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.10);
+}
+
+.activity-item {
+    transition: background 0.25s ease;
+}
+
+.activity-item:hover {
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.activity-icon {
+    width: 42px;
+    height: 42px;
+    border: 1px solid color-mix(in srgb, var(--moss) 25%, transparent);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--moss) 10%, transparent);
+}
+
+/* ---------- Glass inventory table ---------- */
+.inventory-table-wrapper {
+    background: rgba(255, 255, 255, 0.025);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.inventory-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.inventory-table th {
+    background: rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(12px);
+}
+
+.inventory-table tbody tr {
+    transition: background 0.25s ease;
+}
+
+.inventory-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.055);
+}
+
+/* ---------- Glass search and filters ---------- */
+.inventory-filters input,
+.inventory-filters select {
+    background: rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.inventory-filters input:focus,
+.inventory-filters select:focus {
+    background: rgba(255, 255, 255, 0.075);
+    border-color: var(--moss);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--moss) 15%, transparent);
+}
+
+/* ---------- Glass buttons ---------- */
+.logout-btn,
+.edit-btn,
+.delete-btn,
+.toggle-activity-btn {
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.025);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.25s ease;
+}
+
+.logout-btn:hover,
+.edit-btn:hover,
+.toggle-activity-btn:hover {
+    background: color-mix(in srgb, var(--moss) 13%, transparent);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--moss) 12%, transparent);
+    transform: translateY(-2px);
+}
+
+.add-plant-btn {
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--brass) 8%, transparent);
+    transition: all 0.3s ease;
+}
+
+.add-plant-btn:hover {
+    box-shadow: 0 0 25px color-mix(in srgb, var(--brass) 25%, transparent);
+    transform: translateY(-2px);
+}
+
+/* ---------- Availability controls ---------- */
+.stock-update-form select {
+    background-color: rgba(255, 255, 255, 0.035);
+    border-radius: 8px 0 0 8px;
+}
+
+.stock-update-form button {
+    border-radius: 0 8px 8px 0;
+}
+
+/* ---------- Glass status badges ---------- */
+.stock-badge {
+    padding: 0.3rem 0.8rem;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* ---------- Plant thumbnails ---------- */
+.inventory-plant img,
+.inventory-no-image {
+    border-radius: 10px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.inventory-plant img:hover {
+    transform: scale(1.07);
+    border-color: var(--moss);
+}
+
+/* ---------- Smooth section appearance ---------- */
+.dashboard-stats,
+.category-overview,
+.recent-activity-section,
+.inventory-section {
+    animation: glassFadeIn 0.7s ease both;
+}
+
+@keyframes glassFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Mobile adjustments ---------- */
+@media (max-width: 600px) {
+    .stat-card,
+    .category-card {
+        border-radius: 12px;
+    }
+
+    .activity-list,
+    .inventory-table-wrapper {
+        border-radius: 12px;
+    }
+}
+
+/* ---------- Reduced motion accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-stats,
+    .category-overview,
+    .recent-activity-section,
+    .inventory-section {
+        animation: none;
+    }
+
+    .stat-card,
+    .category-card,
+    .inventory-plant img {
+        transition: none;
+    }
+}
+
+/* Plant Inventory dropdowns */
+.plant-inventory select,
+.plant-inventory .filter-select,
+.plant-inventory input,
+select {
+    background: rgba(25, 38, 30, 0.92) !important;
+    color: #f3f5ed !important;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* Dropdown options */
+select option {
+    background-color: #1c2b22;
+    color: #f3f5ed;
+}
+
+/* Hover and focus */
+.plant-inventory select:focus,
+select:focus {
+    outline: none;
+    border-color: #a5b58a;
+    box-shadow: 0 0 0 3px rgba(165, 181, 138, 0.15);
+}
