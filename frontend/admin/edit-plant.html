@@ -67,29 +67,34 @@
                 </div>
 
                 <div class="form-col form-photos">
-
                     <h3>Current Main Photo</h3>
-                    <img id="currentMainPhoto" class="current-photo"
-                         alt="Current plant photo" hidden>
+
+                    <div id="mainPhotoWrapper" class="photo-preview-wrapper">
+                        <img id="currentMainPhoto" class="current-photo"
+                            alt="Current plant photo" hidden>
+
+                        <button type="button" id="removeMainPhoto"
+                                class="remove-photo-btn"
+                                aria-label="Remove main photo" hidden>
+                            ×
+                        </button>
+                    </div>
 
                     <label for="mainImage">Replace Main Photo</label>
                     <input type="file" id="mainImage" name="mainImage"
-                           accept="image/jpeg,image/png,image/webp">
+                        accept="image/jpeg,image/png,image/webp">
 
                     <h3>Current Additional Photos</h3>
                     <div class="thumbnail-gallery" id="currentGallery"></div>
 
-                    <label for="galleryImages">Replace Additional Photos (Optional)</label>
+                    <label for="galleryImages">Add Additional Photos (Optional)</label>
                     <input type="file" id="galleryImages" name="galleryImages"
-                           multiple accept="image/jpeg,image/png,image/webp">
+                        multiple accept="image/jpeg,image/png,image/webp">
 
                     <p class="form-note">
-                        Uploading new additional photos replaces the current gallery. Maximum 3 photos.
+                        You can keep, remove, or add photos. Maximum 3 additional photos.
                     </p>
-
                 </div>
-
-            </div>
 
             <p id="formMessage" role="alert"></p>
 
