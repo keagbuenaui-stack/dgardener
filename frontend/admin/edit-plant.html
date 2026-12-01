@@ -53,11 +53,11 @@
                         </div>
 
                         <div class="field">
-                        <label for="availability">Availability</label>
-                        <select id="availability" name="availability" required>
-                        <option value="available">Available</option>
-                        <option value="out_of_stock">Out of Stock</option>
-                        </select>
+                            <label for="availability">Availability</label>
+                            <select id="availability" name="availability" required>
+                                <option value="available">Available</option>
+                                <option value="out_of_stock">Out of Stock</option>
+                            </select>
                         </div>
                     </div>
 
@@ -67,11 +67,12 @@
                 </div>
 
                 <div class="form-col form-photos">
+
                     <h3>Current Main Photo</h3>
 
                     <div id="mainPhotoWrapper" class="photo-preview-wrapper">
                         <img id="currentMainPhoto" class="current-photo"
-                            alt="Current plant photo" hidden>
+                             alt="Current plant photo" hidden>
 
                         <button type="button" id="removeMainPhoto"
                                 class="remove-photo-btn"
@@ -82,19 +83,22 @@
 
                     <label for="mainImage">Replace Main Photo</label>
                     <input type="file" id="mainImage" name="mainImage"
-                        accept="image/jpeg,image/png,image/webp">
+                           accept="image/jpeg,image/png,image/webp">
 
                     <h3>Current Additional Photos</h3>
                     <div class="thumbnail-gallery" id="currentGallery"></div>
 
                     <label for="galleryImages">Add Additional Photos (Optional)</label>
                     <input type="file" id="galleryImages" name="galleryImages"
-                        multiple accept="image/jpeg,image/png,image/webp">
+                           multiple accept="image/jpeg,image/png,image/webp">
 
                     <p class="form-note">
                         You can keep, remove, or add photos. Maximum 3 additional photos.
                     </p>
+
                 </div>
+
+            </div>
 
             <p id="formMessage" role="alert"></p>
 

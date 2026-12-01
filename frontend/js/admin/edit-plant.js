@@ -11,6 +11,11 @@ const galleryImagesInput = document.getElementById('galleryImages');
 
 const mainPhoto = document.getElementById('currentMainPhoto');
 const galleryContainer = document.getElementById('currentGallery');
+const removeMainPhotoBtn = document.getElementById('removeMainPhoto');
+
+let currentMainImageUrl = null;
+let currentGalleryUrls = [];
+let removeMainImage = false;
 
 function showMessage(message, isError = true) {
     formMessage.textContent = message;
@@ -125,6 +130,56 @@ async function compressImage(file) {
     );
 }
 
+// RENDER MAIN PHOTO
+function renderMainPhoto() {
+    if (currentMainImageUrl && !removeMainImage) {
+        mainPhoto.src = currentMainImageUrl;
+        mainPhoto.hidden = false;
+        removeMainPhotoBtn.hidden = false;
+    } else {
+        mainPhoto.removeAttribute('src');
+        mainPhoto.hidden = true;
+        removeMainPhotoBtn.hidden = true;
+    }
+}
+
+// REMOVE MAIN PHOTO
+removeMainPhotoBtn.addEventListener('click', () => {
+    currentMainImageUrl = null;
+    removeMainImage = true;
+    renderMainPhoto();
+});
+
+// RENDER GALLERY PHOTOS
+function renderGallery() {
+    galleryContainer.replaceChildren();
+
+    currentGalleryUrls.forEach((url, index) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'photo-preview-wrapper';
+
+        const image = document.createElement('img');
+        image.src = url;
+        image.alt = 'Additional plant photo';
+
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'remove-photo-btn';
+        removeButton.textContent = '×';
+        removeButton.setAttribute('aria-label', 'Remove additional photo');
+
+        removeButton.addEventListener('click', () => {
+            currentGalleryUrls.splice(index, 1);
+            renderGallery();
+        });
+
+        wrapper.append(image, removeButton);
+        galleryContainer.appendChild(wrapper);
+    });
+
+    galleryImagesInput.disabled = currentGalleryUrls.length >= 3;
+}
+
 // LOAD CURRENT PLANT
 async function loadPlant() {
     if (!plantId || !/^\d+$/.test(plantId) || Number(plantId) <= 0) {
@@ -159,26 +214,15 @@ async function loadPlant() {
         document.getElementById('description').value =
             plant.description || '';
 
-        if (plant.image_url) {
-            mainPhoto.src = plant.image_url;
-            mainPhoto.style.display = 'block';
-        } else {
-            mainPhoto.style.display = 'none';
-        }
+        currentMainImageUrl = plant.image_url || null;
+        currentGalleryUrls = Array.isArray(plant.gallery_urls)
+            ? [...plant.gallery_urls]
+            : [];
 
-        galleryContainer.replaceChildren();
+        removeMainImage = false;
 
-        (plant.gallery_urls || []).forEach(url => {
-            const image = document.createElement('img');
-
-            image.src = url;
-            image.alt = 'Current plant photo';
-            image.style.width = '100px';
-            image.style.height = '100px';
-            image.style.objectFit = 'cover';
-
-            galleryContainer.appendChild(image);
-        });
+        renderMainPhoto();
+        renderGallery();
 
     } catch (error) {
         showMessage(error.message);
@@ -195,6 +239,10 @@ editPlantForm.addEventListener('submit', async event => {
     try {
         const formData = new FormData(editPlantForm);
 
+        // SEND PHOTO REMOVAL INFORMATION TO BACKEND
+        formData.append('keepGalleryUrls', JSON.stringify(currentGalleryUrls));
+        formData.append('removeMainImage', String(removeMainImage));
+
         // REMOVE ORIGINAL IMAGE FILES FROM FORMDATA
         formData.delete('mainImage');
         formData.delete('galleryImages');
@@ -208,8 +256,8 @@ editPlantForm.addEventListener('submit', async event => {
 
         const galleryFiles = Array.from(galleryImagesInput.files);
 
-        if (galleryFiles.length > 3) {
-            throw new Error('You can upload a maximum of 3 additional photos.');
+        if (currentGalleryUrls.length + galleryFiles.length > 3) {
+            throw new Error('You can have a maximum of 3 additional photos.');
         }
 
         originalFiles.push(...galleryFiles);
