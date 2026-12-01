@@ -1,29 +1,75 @@
 
-/* add-plant.css – matches edit-plant.css design */
+/* =========================================
+   D'GARDENER — PREMIUM GLASSMORPHISM
+   Add Plant Page
+========================================= */
 
-/* Wide landscape page */
 .admin-container {
-    max-width: 1000px;
+    width: min(100% - 40px, 1100px);
+    max-width: 1100px;
+    margin-inline: auto;
 }
 
 .admin-container > p {
     margin-bottom: 0;
+    color: var(--muted);
+    line-height: 1.7;
 }
 
-/* Form box */
+/* =========================================
+   MAIN FORM PANEL
+========================================= */
+
 .plant-form {
+    position: relative;
     margin-top: 2rem;
-    padding: 2.25rem;
-    background: var(--pane);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.6);
+    padding: 2.5rem;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.055),
+            rgba(255, 255, 255, 0.015)
+        ),
+        rgba(24, 38, 29, 0.78);
+
+    border: 1px solid rgba(220, 235, 218, 0.12);
+    border-radius: 20px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
 }
 
-/* Two columns */
+.plant-form::before {
+    content: "";
+    position: absolute;
+    top: -130px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(151, 176, 124, 0.07);
+    filter: blur(65px);
+    pointer-events: none;
+}
+
+.plant-form > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================
+   FORM LAYOUT
+========================================= */
+
 .form-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 0.9fr;
     gap: 3rem;
 }
 
@@ -41,149 +87,218 @@
 }
 
 .form-photos {
-    padding-left: 3rem;
-    border-left: 1px solid var(--line);
+    padding-left: 2.5rem;
+    border-left: 1px solid rgba(220, 235, 218, 0.12);
 }
 
-/* Fields */
+/* =========================================
+   SECTION HEADINGS & LABELS
+========================================= */
+
 .plant-form label,
 .plant-form h3 {
-    margin: 0 0 0.4rem;
-    color: var(--muted);
-    font: 400 0.92rem var(--sans);
+    margin: 0 0 0.65rem;
+    color: #c5d2c1;
+    font: 500 0.9rem var(--sans);
 }
 
 .plant-form h3 {
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    color: #e5ebdf;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
 }
 
+/* =========================================
+   INPUTS & TEXTAREA
+========================================= */
+
 .plant-form input,
-.plant-form textarea {
-    margin-bottom: 1.4rem;
-    padding: 0.75rem 1rem;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 2px;
-    color: var(--text);
-    font: inherit;
-    transition: border-color 0.2s;
+.plant-form textarea,
+.plant-form select {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 1.35rem;
+    padding: 0.85rem 1rem;
+
+    background: rgba(10, 20, 14, 0.48);
+    border: 1px solid rgba(220, 235, 218, 0.13);
+    border-radius: 10px;
+
+    color: #edf2e9;
+    font: 400 0.92rem var(--sans);
+
+    outline: none;
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.plant-form input:hover,
+.plant-form textarea:hover,
+.plant-form select:hover {
+    border-color: rgba(185, 207, 164, 0.35);
+    background: rgba(15, 28, 19, 0.65);
+}
+
+.plant-form input:focus,
+.plant-form textarea:focus,
+.plant-form select:focus {
+    border-color: #a6bd8c;
+    background: rgba(15, 28, 19, 0.8);
+    box-shadow: 0 0 0 3px rgba(166, 189, 140, 0.12);
 }
 
 .plant-form input::placeholder,
 .plant-form textarea::placeholder {
-    color: #566459;
-}
-
-.plant-form input:focus,
-.plant-form textarea:focus {
-    border-color: var(--moss);
-    outline: none;
+    color: #78877a;
+    opacity: 1;
 }
 
 .plant-form textarea {
+    min-height: 130px;
     resize: vertical;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
-/* Select dropdown */
+/* =========================================
+   DROPDOWN
+========================================= */
+
 .plant-form select {
-    width: 100%;
-    margin-bottom: 1.4rem;
-    padding: 0.75rem 1rem;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 2px;
-    color: var(--text);
-    font: inherit;
     cursor: pointer;
-    transition: border-color 0.2s;
-}
-
-.plant-form select:focus {
-    border-color: var(--moss);
-    outline: none;
+    color-scheme: dark;
 }
 
 .plant-form select option {
-    background: var(--pane);
-    color: var(--text);
+    background: #1b2b20;
+    color: #edf2e9;
 }
 
-/* File pickers */
+/* =========================================
+   FILE INPUTS
+========================================= */
+
 .plant-form input[type="file"] {
-    padding: 0.55rem 0.75rem;
-    color: var(--muted);
-    font-size: 0.92rem;
+    padding: 0.65rem;
+    color: #aebbad;
+    font-size: 0.85rem;
+    cursor: pointer;
 }
 
 .plant-form input[type="file"]::file-selector-button {
-    margin-right: 1rem;
-    padding: 0.35rem 0.85rem;
-    background: transparent;
-    border: 1px solid var(--line);
-    border-radius: 2px;
-    color: var(--text);
-    font: inherit;
-    font-size: 0.88rem;
+    margin-right: 0.8rem;
+    padding: 0.55rem 0.9rem;
+
+    background: rgba(166, 189, 140, 0.1);
+    border: 1px solid rgba(166, 189, 140, 0.28);
+    border-radius: 7px;
+
+    color: #dce8d2;
+    font: 500 0.82rem var(--sans);
     cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
+
+    transition: 0.2s ease;
 }
 
 .plant-form input[type="file"]::file-selector-button:hover {
-    border-color: var(--moss);
-    color: var(--moss);
+    background: rgba(166, 189, 140, 0.2);
+    border-color: #a6bd8c;
 }
 
-/* Form note */
+/* =========================================
+   FORM NOTE
+========================================= */
+
 .form-note {
-    margin: -0.6rem 0 0;
-    color: var(--muted);
-    font-size: 0.88rem;
+    margin: -0.65rem 0 1rem;
+    color: #91a18e;
+    font-size: 0.82rem;
+    line-height: 1.6;
 }
 
-/* Save button */
+/* =========================================
+   SAVE BUTTON
+========================================= */
+
 .plant-form .add-plant-btn {
-    margin-top: 2rem;
-    padding: 0.8rem 2rem;
+    margin-top: 1.5rem;
+    padding: 0.9rem 2rem;
+
+    border: 1px solid rgba(220, 235, 218, 0.2);
+    border-radius: 10px;
+
+    background: linear-gradient(135deg, #a8bd8e, #718b60);
+    color: #142017;
+
+    font: 600 0.92rem var(--sans);
+    letter-spacing: 0.01em;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
 }
 
-/* Camera button */
+.plant-form .add-plant-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.plant-form .add-plant-btn:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   CAMERA BUTTON
+========================================= */
+
 .camera-btn {
     width: 100%;
-    margin: -0.5rem 0 1.2rem;
-    padding: 0.75rem 1rem;
-    background: transparent;
-    border: 1px solid var(--moss);
-    border-radius: 3px;
-    color: var(--moss);
-    font: inherit;
+    margin: -0.4rem 0 1.2rem;
+    padding: 0.8rem 1rem;
+
+    background: rgba(166, 189, 140, 0.07);
+    border: 1px solid rgba(166, 189, 140, 0.3);
+    border-radius: 10px;
+
+    color: #c8d8b8;
+    font: 500 0.88rem var(--sans);
     cursor: pointer;
-    transition: 0.2s;
+
+    transition: 0.25s ease;
 }
 
 .camera-btn:hover {
-    background: var(--moss);
-    color: white;
+    background: rgba(166, 189, 140, 0.16);
+    border-color: #a6bd8c;
+    color: #edf2e9;
 }
 
 .camera-btn:disabled {
-    opacity: 0.6;
+    opacity: 0.5;
     cursor: not-allowed;
 }
 
-/* =================================
+/* =========================================
    PHOTO PREVIEW SECTION
-================================= */
+========================================= */
 
 .photo-preview-section {
     width: 100%;
-    margin: 15px 0 25px;
+    margin: 1.2rem 0 1.8rem;
 }
 
 .photo-preview-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
     width: 100%;
     align-items: start;
 }
@@ -198,17 +313,21 @@
     display: block;
     height: 18px;
     margin-bottom: 8px;
-    color: var(--muted);
-    font-size: 12px;
+
+    color: #a9b9a3;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     white-space: nowrap;
 }
 
-/* Fixed preview boxes with borders */
+/* Preview container */
+
 .photo-preview {
     width: 100%;
-    height: 130px;
-    min-height: 130px;
-    max-height: 130px;
+    height: 145px;
+    min-height: 145px;
+    max-height: 145px;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -217,28 +336,37 @@
     align-items: center;
     justify-content: center;
 
-    background: var(--bg);
-    border: 2px solid var(--line);
-    border-radius: 6px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.045),
+            rgba(255, 255, 255, 0.01)
+        ),
+        rgba(8, 18, 12, 0.45);
+
+    border: 1px dashed rgba(190, 210, 180, 0.25);
+    border-radius: 12px;
     overflow: hidden;
 
-    outline: 1px solid transparent;
-    transition: border-color 0.2s, outline-color 0.2s;
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
-/* Highlight preview when a photo is present */
 .photo-preview:not(:empty) {
-    border-color: var(--moss);
+    border: 1px solid rgba(166, 189, 140, 0.5);
+    box-shadow: 0 0 18px rgba(166, 189, 140, 0.07);
 }
 
-/* Empty preview text */
 .photo-preview:empty::before {
-    content: "No photo";
-    color: var(--muted);
-    font-size: 12px;
+    content: "No photo selected";
+    color: #778878;
+    font-size: 0.75rem;
 }
 
-/* Image always fits inside the fixed box */
+/* Preview images */
+
 .photo-preview img {
     display: block;
     width: 100% !important;
@@ -249,168 +377,35 @@
     min-height: 0;
     margin: 0;
     padding: 0;
+
     border: none;
     border-radius: 0;
+
     object-fit: cover;
     object-position: center;
 }
 
 /* Hide file information inside preview */
+
 .photo-preview p {
     display: none;
 }
 
-/* =================================
-   RESPONSIVE DESIGN
-================================= */
+/* =========================================
+   CAMERA CHOICE MODAL
+========================================= */
 
-@media (max-width: 800px) {
-    .plant-form {
-        padding: 1.5rem;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
-
-    .form-photos {
-        padding: 1.5rem 0 0;
-        border-left: 0;
-        border-top: 1px solid var(--line);
-    }
-
-    .photo-preview-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .photo-preview {
-        height: 140px;
-        min-height: 140px;
-        max-height: 140px;
-    }
-}
-
-@media (max-width: 600px) {
-    .admin-container {
-        width: 100%;
-        padding: 1.25rem 1rem;
-    }
-
-    .admin-container > h1 {
-        font-size: 1.8rem;
-    }
-
-    .admin-container > p {
-        font-size: 0.82rem;
-    }
-
-    .plant-form {
-        margin-top: 1.25rem;
-        padding: 1rem;
-        border-radius: 3px;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
-    .form-col,
-    .form-photos {
-        width: 100%;
-        min-width: 0;
-    }
-
-    .form-photos {
-        padding: 1.25rem 0 0;
-        border-left: none;
-        border-top: 1px solid var(--line);
-    }
-
-    .field-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .plant-form label,
-    .plant-form h3 {
-        font-size: 0.82rem;
-    }
-
-    .plant-form h3 {
-        font-size: 1.1rem;
-    }
-
-    .plant-form input,
-    .plant-form textarea,
-    .plant-form select {
-        width: 100%;
-        margin-bottom: 1rem;
-        padding: 0.65rem 0.75rem;
-        font-size: 0.85rem;
-    }
-
-    .plant-form input[type="file"] {
-        padding: 0.5rem;
-        font-size: 0.75rem;
-    }
-
-    .plant-form input[type="file"]::file-selector-button {
-        margin-right: 0.4rem;
-        padding: 0.35rem 0.55rem;
-        font-size: 0.75rem;
-    }
-
-    .form-note {
-        font-size: 0.75rem;
-        line-height: 1.5;
-    }
-
-    .plant-form .add-plant-btn {
-        width: 100%;
-        margin-top: 1rem;
-        padding: 0.75rem 1rem;
-        font-size: 0.85rem;
-    }
-
-    .camera-btn {
-        padding: 0.7rem;
-        font-size: 0.85rem;
-    }
-
-    .photo-preview-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .photo-preview {
-        height: 120px;
-        min-height: 120px;
-        max-height: 120px;
-    }
-}
-
-@media (max-width: 360px) {
-    .photo-preview-grid {
-        gap: 8px;
-    }
-
-    .photo-preview {
-        height: 105px;
-        min-height: 105px;
-        max-height: 105px;
-    }
-}
-
-/* CAMERA CHOICE MODAL */
 .camera-modal {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 9999;
     padding: 20px;
-    background: rgba(0, 0, 0, 0.65);
+
+    background: rgba(4, 10, 6, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
     align-items: center;
     justify-content: center;
 }
@@ -422,35 +417,59 @@
 .camera-modal-content {
     position: relative;
     width: 100%;
-    max-width: 380px;
-    padding: 30px 24px;
-    background: var(--pane);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 390px;
+    padding: 30px 26px;
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.07),
+            rgba(255, 255, 255, 0.02)
+        ),
+        rgba(24, 38, 29, 0.96);
+
+    border: 1px solid rgba(220, 235, 218, 0.15);
+    border-radius: 18px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
 }
 
 .camera-modal-content h3 {
     margin: 0 25px 8px 0;
-    color: var(--text);
+    color: #e5ebdf;
     font-family: var(--sans);
+    font-size: 1.2rem;
 }
 
 .camera-modal-content > p {
     margin-bottom: 22px;
-    color: var(--muted);
+    color: #a9b9a3;
     font-size: 0.85rem;
+    line-height: 1.6;
 }
 
 .camera-close {
     position: absolute;
     top: 12px;
     right: 16px;
-    background: none;
+
+    background: transparent;
     border: none;
-    color: var(--muted);
-    font-size: 28px;
+
+    color: #a9b9a3;
+    font-size: 27px;
     cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.camera-close:hover {
+    color: #fff;
 }
 
 .camera-option {
@@ -460,18 +479,26 @@
     width: 100%;
     margin-top: 12px;
     padding: 16px;
+    box-sizing: border-box;
     text-align: left;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 5px;
-    color: var(--text);
+
+    background: rgba(8, 18, 12, 0.45);
+    border: 1px solid rgba(220, 235, 218, 0.12);
+    border-radius: 11px;
+
+    color: #e5ebdf;
     cursor: pointer;
-    transition: 0.2s;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 .camera-option:hover {
-    border-color: var(--moss);
-    background: var(--pane);
+    transform: translateY(-2px);
+    border-color: rgba(166, 189, 140, 0.45);
+    background: rgba(166, 189, 140, 0.1);
 }
 
 .camera-option > span:first-child {
@@ -489,12 +516,173 @@
 }
 
 .camera-option small {
-    color: var(--muted);
+    color: #9aaa96;
     font-size: 0.75rem;
 }
 
-@media (max-width: 480px) {
-    .camera-modal-content {
-        padding: 25px 18px;
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+    .plant-form {
+        padding: 1.8rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .form-photos {
+        padding: 1.8rem 0 0;
+        border-left: 0;
+        border-top: 1px solid rgba(220, 235, 218, 0.12);
+    }
+
+    .photo-preview-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .photo-preview {
+        height: 125px;
+        min-height: 125px;
+        max-height: 125px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+    .admin-container {
+        width: 100%;
+        padding: 1.25rem 1rem;
+        box-sizing: border-box;
+    }
+
+    .admin-container > h1 {
+        font-size: 1.8rem;
+    }
+
+    .admin-container > p {
+        font-size: 0.82rem;
+    }
+
+    .plant-form {
+        margin-top: 1.25rem;
+        padding: 1.2rem;
+        border-radius: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .form-col,
+    .form-photos {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .form-photos {
+        padding: 1.4rem 0 0;
+        border-left: none;
+        border-top: 1px solid rgba(220, 235, 218, 0.12);
+    }
+
+    .field-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .plant-form label {
+        font-size: 0.82rem;
+    }
+
+    .plant-form h3 {
+        font-size: 1.05rem;
+    }
+
+    .plant-form input,
+    .plant-form textarea,
+    .plant-form select {
+        margin-bottom: 1rem;
+        padding: 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .plant-form input[type="file"] {
+        padding: 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    .plant-form input[type="file"]::file-selector-button {
+        margin-right: 0.4rem;
+        padding: 0.4rem 0.6rem;
+        font-size: 0.72rem;
+    }
+
+    .form-note {
+        font-size: 0.75rem;
+        line-height: 1.5;
+    }
+
+    .plant-form .add-plant-btn {
+        width: 100%;
+        margin-top: 1rem;
+        padding: 0.85rem 1rem;
+        font-size: 0.88rem;
+    }
+
+    .camera-btn {
+        padding: 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .photo-preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .photo-preview {
+        height: 125px;
+        min-height: 125px;
+        max-height: 125px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+    .plant-form {
+        padding: 1rem;
+    }
+
+    .photo-preview-grid {
+        gap: 8px;
+    }
+
+    .photo-preview {
+        height: 105px;
+        min-height: 105px;
+        max-height: 105px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .plant-form *,
+    .camera-modal-content *,
+    .camera-option {
+        transition: none !important;
+        animation: none !important;
     }
 }
