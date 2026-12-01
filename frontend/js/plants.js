@@ -1,6 +1,9 @@
 
 let allPlants = [];
 
+const INITIAL_PLANT_LIMIT = 8;
+let showingAllPlants = false;
+
 async function loadPlants() {
     const plantGrid = document.getElementById("plantGrid");
 
@@ -25,17 +28,23 @@ async function loadPlants() {
 function displayPlants(plants) {
     const plantGrid = document.getElementById("plantGrid");
     const noResults = document.getElementById("publicNoResults");
+    const showAllButton = document.getElementById("showAllPlants");
 
     plantGrid.innerHTML = "";
 
     if (plants.length === 0) {
         noResults.style.display = "block";
+        showAllButton.style.display = "none";
         return;
     }
 
     noResults.style.display = "none";
 
-    plants.forEach(plant => {
+    const visiblePlants = showingAllPlants
+        ? plants
+        : plants.slice(0, INITIAL_PLANT_LIMIT);
+
+    visiblePlants.forEach(plant => {
         const card = document.createElement("a");
 
         card.href = `plant-details.html?id=${encodeURIComponent(plant.id)}`;
@@ -51,15 +60,11 @@ function displayPlants(plants) {
                 <div class="plant-info">
                     <h3>${escapeHTML(plant.name)}</h3>
                     <p>${escapeHTML(plant.category || "Garden Plant")}</p>
-                    <br>
-                    <span class="price-label">Starting from</span>
                     <h3 class="price">₱${Number(plant.price).toFixed(2)}</h3>
-                    <p class="price-note">Price may vary depending on size.</p>
-                    <br>
                     ${
-                        plant.availability === 'available'
-                            ? `<span class="available">Available</span>`
-                            : `<span class="unavailable">Out of Stock</span>`
+                        Number(plant.stock) > 0
+                            ? `<span class="available">${Number(plant.stock)} available</span>`
+                            : `<span class="unavailable">Out of stock</span>`
                     }
                 </div>
             </div>
@@ -67,6 +72,13 @@ function displayPlants(plants) {
 
         plantGrid.appendChild(card);
     });
+
+    showAllButton.style.display =
+        plants.length > INITIAL_PLANT_LIMIT ? "inline-flex" : "none";
+
+    showAllButton.innerHTML = showingAllPlants
+        ? `Show Less <span>↑</span>`
+        : `Show All Plants <span>↓</span>`;
 }
 
 function loadCategories() {
@@ -96,4 +108,23 @@ function escapeHTML(value) {
     })[character]);
 }
 
-document.addEventListener("DOMContentLoaded", loadPlants);
+// PAGE INITIALIZATION
+document.addEventListener("DOMContentLoaded", () => {
+
+    const showAllButton = document.getElementById("showAllPlants");
+
+    showAllButton.addEventListener("click", () => {
+        showingAllPlants = !showingAllPlants;
+
+        displayPlants(allPlants);
+
+        if (!showingAllPlants) {
+            document.getElementById("plantGrid").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    });
+
+    loadPlants();
+});
