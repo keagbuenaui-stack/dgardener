@@ -585,6 +585,7 @@ router.post(
     }
 );
 
+
 // UPDATE PLANT API
 router.put(
     '/api/plants/:id',
@@ -607,7 +608,13 @@ router.put(
                 });
             }
 
-            const { name, category, price, availability, description } = req.body;
+            const {
+                name,
+                category,
+                price,
+                availability,
+                description
+            } = req.body;
 
             const plantInput = validatePlantInput({
                 name,
@@ -621,6 +628,7 @@ router.put(
                 });
             }
 
+            // GET EXISTING PLANT
             const { data: oldPlant, error: fetchError } = await supabase
                 .from('plants')
                 .select('*')
@@ -633,26 +641,68 @@ router.put(
                 });
             }
 
-            let mainImageUrl = oldPlant.image_url;
-            let galleryUrls = oldPlant.gallery_urls || [];
+            const oldGalleryUrls = oldPlant.gallery_urls || [];
 
-            if (req.files?.mainImage?.length) {
+            // READ GALLERY PHOTOS THAT SHOULD REMAIN
+            let keepGalleryUrls;
+
+            try {
+                keepGalleryUrls = JSON.parse(
+                    req.body.keepGalleryUrls || '[]'
+                );
+            } catch {
+                return res.status(400).json({
+                    error: 'Invalid gallery photo information.'
+                });
+            }
+
+            if (
+                !Array.isArray(keepGalleryUrls) ||
+                !keepGalleryUrls.every(url =>
+                    typeof url === 'string' &&
+                    oldGalleryUrls.includes(url)
+                )
+            ) {
+                return res.status(400).json({
+                    error: 'Invalid gallery photo selection.'
+                });
+            }
+
+            const newGalleryImages = req.files?.galleryImages || [];
+
+            if (keepGalleryUrls.length + newGalleryImages.length > 3) {
+                return res.status(400).json({
+                    error: 'You can have a maximum of 3 additional photos.'
+                });
+            }
+
+            // HANDLE MAIN PHOTO
+            let mainImageUrl = oldPlant.image_url;
+
+            const newMainImage = req.files?.mainImage?.[0];
+            const shouldRemoveMainImage =
+                req.body.removeMainImage === 'true';
+
+            if (newMainImage) {
+                // A newly uploaded photo replaces the old main photo.
                 mainImageUrl = await uploadImage(
-                    req.files.mainImage[0],
+                    newMainImage,
                     uploadedPaths
+                );
+            } else if (shouldRemoveMainImage) {
+                mainImageUrl = null;
+            }
+
+            // KEEP EXISTING GALLERY PHOTOS AND ADD NEW ONES
+            const galleryUrls = [...keepGalleryUrls];
+
+            for (const photo of newGalleryImages) {
+                galleryUrls.push(
+                    await uploadImage(photo, uploadedPaths)
                 );
             }
 
-            if (req.files?.galleryImages?.length) {
-                galleryUrls = [];
-
-                for (const photo of req.files.galleryImages) {
-                    galleryUrls.push(
-                        await uploadImage(photo, uploadedPaths)
-                    );
-                }
-            }
-
+            // UPDATE DATABASE
             const { error: updateError } = await supabase
                 .from('plants')
                 .update({
@@ -670,25 +720,31 @@ router.put(
                 throw updateError;
             }
 
-            await logActivity(
-            'plant_updated',
-            plantInput.name,
-            'Plant information was updated.'
-        );
-
+            // FIND OLD PHOTOS THAT ARE NO LONGER USED
             const oldImagesToRemove = [];
 
-            if (mainImageUrl !== oldPlant.image_url) {
+            if (
+                oldPlant.image_url &&
+                oldPlant.image_url !== mainImageUrl
+            ) {
                 oldImagesToRemove.push(oldPlant.image_url);
             }
 
-            if (req.files?.galleryImages?.length) {
-                oldImagesToRemove.push(
-                    ...(oldPlant.gallery_urls || [])
-                );
-            }
+            const removedGalleryUrls = oldGalleryUrls.filter(
+                url => !galleryUrls.includes(url)
+            );
 
+            oldImagesToRemove.push(...removedGalleryUrls);
+
+            // DELETE OLD FILES FROM SUPABASE STORAGE
             await removeOldPlantImages(oldImagesToRemove);
+
+            // RECORD ACTIVITY
+            await logActivity(
+                'plant_updated',
+                plantInput.name,
+                'Plant information and photos were updated.'
+            );
 
             return res.json({
                 success: true,
@@ -698,6 +754,7 @@ router.put(
         } catch (error) {
             console.error('Update Plant API error:', error);
 
+            // Clean up newly uploaded files if the update failed.
             await removeUploadedImages(uploadedPaths);
 
             return res.status(500).json({
@@ -706,6 +763,7 @@ router.put(
         }
     }
 );
+
 
 // DELETE PLANT API
 router.delete(
